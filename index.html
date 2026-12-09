@@ -319,12 +319,12 @@
           <article class="project" data-area="single-cell">
             <h3>ImmunoMap</h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p class="what">Labels every cell in a human blood single-cell RNA-seq file with its immune cell type, a calibrated confidence, and an Unknown flag for cells it should not trust.</p>
-            <p class="result">Macro-F1 0.948 on donors it never saw, and 99.3% of cells labeled at 95% accuracy, against 81.9% for a standard baseline.</p>
+            <p class="what">Labeling the cells in a single-cell experiment is slow, expert work, and a classifier’s confidence score cannot tell when it is looking at a cell type it was never trained on. ImmunoMap labels every cell in a human blood sample with its immune cell type, says how sure it is, and flags the cells it should not trust.</p>
+            <p class="result">On donors it never saw, it labels 99.3% of cells at 95% accuracy. A standard classifier has to set aside 18% of cells to reach the same accuracy.</p>
             <ul>
-              <li>Trained on 775K cells from 1,328 donors (CELLxGENE Census), with donor-level splits and tests that fail the build if a donor leaks across splits.</li>
-              <li>Benchmarked a 104M-parameter foundation model (Geneformer, LoRA fine-tuning) against scANVI. scANVI was more accurate and about 100 times faster to serve, so it shipped.</li>
-              <li>Confidence alone could not spot new cell types, so I added a latent-space novelty detector (AUROC 0.978).</li>
+              <li>Trained on 775K cells from 1,328 donors and tested on 2 studies it never saw, with automated tests that fail the build if any donor leaks between training and test data.</li>
+              <li>Put a 104M-parameter foundation model (Geneformer, fine-tuned with LoRA) head to head with scANVI and shipped the winner on evidence: scANVI was more accurate (macro-F1 0.948 vs 0.933) and about 100 times cheaper to serve.</li>
+              <li>Found that confidence scores could not recognize cell types the model had never seen (AUROC 0.54), then built a latent-space novelty detector that does (AUROC 0.978).</li>
             </ul>
             <p class="stack">scvi-tools, PyTorch, Transformers, PEFT, Scanpy, MLflow, DVC, GitHub Actions, Gradio</p>
             <div class="links">
@@ -337,11 +337,12 @@
           <article class="project" data-area="rna">
             <h3>SpongeScope</h3>
             <p class="area-tag">RNA and genomics</p>
-            <p class="what">Predicts which microRNAs a long non-coding RNA is likely to bind, ranked for lab follow-up, on a benchmark built so that memorized sequences cannot inflate the score.</p>
-            <p class="result">Without seed-matched negatives, counting seed matches alone scores AUROC 0.88. With that shortcut removed, the model still finds about 2.7 true interactions in its top 10 candidates, where chance finds about 1.</p>
+            <p class="what">Labs studying RNA regulation need to know which microRNAs a long non-coding RNA binds, and which candidates to test first. SpongeScope ranks them. It was also built to answer an uncomfortable question: how much of the accuracy reported in this field is real?</p>
+            <p class="result">A trivial rule, counting seed matches, scores AUROC 0.88 on the usual benchmark setup, which inflates published results. On a benchmark that removes that shortcut, SpongeScope still finds about 2.7 true interactions in its top 10 candidates, where chance finds 1.</p>
             <ul>
-              <li>Site-level attention model using RNA-FM embeddings (698K parameters): AUROC 0.841, calibration error 0.009, matching the strongest gradient-boosting baseline. I report the gain as within error bars, along with 3 negative results.</li>
-              <li>Built the data layer as a dbt warehouse of 23 SQL models and 58 tests that runs identically on DuckDB and Snowflake. Running both engines surfaced a NULL-handling bug that had mis-scored 1,874 pairs.</li>
+              <li>Designed the leakage-resistant benchmark: sequence-clustered splits (MMseqs2), held-out microRNA families, and hard negatives that share seed matches but have no binding evidence.</li>
+              <li>The site-level attention model (698K parameters, RNA-FM embeddings) matches the strongest gradient-boosting baseline with better calibration (ECE 0.009). I report that the gain is within error bars, along with 3 ideas that did not work.</li>
+              <li>Built the data layer as a dbt warehouse (23 SQL models, 58 tests) that runs on both DuckDB and Snowflake. Comparing the two engines exposed a NULL-handling bug that had mis-scored 1,874 pairs.</li>
             </ul>
             <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
             <div class="links">
@@ -355,12 +356,12 @@
           <article class="project" data-area="llm">
             <h3>biomed-rag</h3>
             <p class="area-tag">LLM agents and retrieval</p>
-            <p class="what">Answers Alzheimer's research questions from PubMed with a citation for every claim, looks for opposing evidence on purpose, and declines when the evidence is not there.</p>
-            <p class="result">The agent never gave up on an answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 unanswerable trap questions, and produced zero invalid citations.</p>
+            <p class="what">LLM research assistants sound confident even when the evidence is thin. biomed-rag answers Alzheimer’s research questions with a PubMed citation for every claim, deliberately searches for evidence that disagrees, and is allowed to say “I don’t know.”</p>
+            <p class="result">The agent answered every answerable question in its benchmark (plain retrieval gave up on 12.5%), declined all 6 trick questions it had no evidence for, and produced zero invalid citations.</p>
             <ul>
-              <li>A LangGraph agent plans queries, grades the evidence it finds, and chooses between a local FAISS index of 1,982 abstracts and live PubMed search.</li>
-              <li>Benchmarked BM25, dense, hybrid and two rerankers. A biomedical reranker scored best but took 10 seconds a query, so dense retrieval (24 ms) ships by default.</li>
-              <li>Served with FastAPI and Docker, with latency monitoring, rate limiting and prompt-injection defenses.</li>
+              <li>A LangGraph agent plans its searches, grades what it finds, and decides whether to search further in a local index of 1,982 abstracts or in live PubMed.</li>
+              <li>Benchmarked 5 retrieval setups. A biomedical reranker scored highest but took 10 seconds per query, so the fast dense retriever (24 ms) ships by default: an explicit speed and accuracy trade-off.</li>
+              <li>Runs as a FastAPI service in Docker, with latency monitoring, per-visitor rate limits, prompt-injection defenses, and every citation verified in code.</li>
             </ul>
             <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
             <div class="links">
@@ -373,12 +374,12 @@
           <article class="project" data-area="single-cell">
             <h3>PARPi Resistance</h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p class="what">Scores how far each cancer cell in a single-cell sample has adapted to the PARP inhibitor olaparib, and shows which pathways drive the score.</p>
-            <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to an unseen sequencing platform (AUROC 0.9999).</p>
+            <p class="what">Ovarian cancer cells adapt to the PARP inhibitor olaparib step by step, and averaging over a whole sample hides which cells have moved furthest. PARPi Resistance scores how far each individual cell has adapted, and shows which pathways drive the score.</p>
+            <p class="result">It ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to a sequencing platform it never saw (AUROC 0.9999).</p>
             <ul>
-              <li>Extends my published model to 31,762 cells from 3 ovarian cancer lines, choosing between ridge, gradient boosting and an attention network by a rule written before results.</li>
-              <li>A pre-registered tumor xenograft test missed its bar, so the release is scoped to cell lines and the model card says so.</li>
-              <li>Each tagged release retrains from raw data and publishes only if validation thresholds pass.</li>
+              <li>Turns my published model into a usable tool, trained on 31,762 cells from 3 ovarian cancer lines. It chose between ridge regression, gradient boosting and an attention network by a rule written before any results.</li>
+              <li>When a pre-registered test on patient-derived tumors missed its bar, I scoped the release to cell lines rather than tuning until it passed. The model card says so.</li>
+              <li>Every tagged release retrains from raw public data and publishes only if validation thresholds pass.</li>
             </ul>
             <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
             <div class="links">
@@ -400,15 +401,15 @@
           <article class="mini" data-area="single-cell">
             <h3>Dose-specific single-cell resistance model <span class="status">BMC Bioinformatics, 2026</span></h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p>A hierarchical pathway, gene and cell graph attention autoencoder that models how ovarian cancer cells respond across olaparib doses. PARPi Resistance, under Projects, turns this work into a tool.</p>
-            <p class="mini-result">Predicted a dose it never trained on (cosine similarity 0.98) and beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61).</p>
+            <p>Most drug-perturbation models treat dose as a set of separate categories. This one treats it as a continuous path: a graph attention autoencoder over pathways, genes and cells, with an LSTM that learns how the response changes from one dose to the next. PARPi Resistance, under Projects, turns this work into a tool.</p>
+            <p class="mini-result">Trained on lower doses only, it predicted the response at an unseen higher dose (cosine similarity 0.98), beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61), and revealed a sharp shift in cell state between two doses.</p>
             <div class="links"><a href="https://doi.org/10.1186/s12859-026-06564-3">Read the paper</a><a href="https://github.com/sachitsatyal/Dose-Trajectory">Research code</a></div>
           </article>
 
           <article class="mini" data-area="rna">
             <h3>LncMiRPath <span class="status">Current Bioinformatics, 2026</span></h3>
             <p class="area-tag">RNA and genomics</p>
-            <p>A dual-encoder transformer that reads RNA sequence and secondary structure to predict lncRNA and microRNA interactions, trained on 400K curated pairs. SpongeScope, under Projects, re-tests this approach on a stricter benchmark.</p>
+            <p>Whether a microRNA binds a long non-coding RNA depends on both its sequence and how the RNA folds. LncMiRPath reads both with a dual-encoder transformer, trained on 400K curated pairs. SpongeScope, under Projects, re-tests this approach on a stricter benchmark.</p>
             <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark, the best of 3 published methods.</p>
             <div class="links"><a href="https://doi.org/10.2174/0115748936395266251202055132">Read the paper</a></div>
           </article>
@@ -416,21 +417,21 @@
           <article class="mini" data-area="rna">
             <h3>FALCON <span class="status">Under review, IEEE JBHI</span></h3>
             <p class="area-tag">RNA and genomics</p>
-            <p>Predicts the functions of all 20,310 human lncRNAs from a 6-layer knowledge graph of 1.33M edges, using a graph attention network with uncertainty scores to pick which lncRNAs to test in the lab.</p>
-            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source.</p>
+            <p>Most of the 20,310 human lncRNAs are poorly characterized, and lab validation is expensive. FALCON predicts their functions from a knowledge graph that fuses 6 data sources (1.33M edges), and attaches an uncertainty score to each prediction so labs can test the most promising candidates first.</p>
+            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source, and its predictions were enriched for known disease links in all 9 case studies.</p>
           </article>
 
           <article class="mini" data-area="llm">
             <h3>GAM-RAG <span class="status">AAIC 2026 poster</span></h3>
             <p class="area-tag">LLM agents and retrieval</p>
-            <p>An 8-agent retrieval system on Llama 3 70B, with orchestration I wrote from scratch, that annotates Alzheimer’s-related lncRNAs using FALCON’s graph embeddings and flags answers it is unsure of.</p>
+            <p>An 8-agent system on Llama 3 70B, with orchestration I wrote from scratch, that answers questions about Alzheimer’s-related lncRNAs. It retrieves evidence through FALCON’s graph embeddings and flags answers it is unsure of, instead of guessing.</p>
             <div class="links"><a href="https://github.com/sachitsatyal/lncrna-annotation-system">Early version code</a></div>
           </article>
 
           <article class="mini" data-area="clinical">
             <h3>Alzheimer’s disease progression <span class="status">In progress at Baylor</span></h3>
             <p class="area-tag">Clinical AI</p>
-            <p>Time-aware transformer and neural ODE models that forecast daily function, behavior and cognition and find patient subtypes in a longitudinal cohort of 3,670 patients and 14,655 clinic visits.</p>
+            <p>Alzheimer’s patients decline at different rates and in different ways, and clinic visits are irregular. I am building time-aware transformer and neural ODE models that forecast daily function, behavior and cognition, and find patient subtypes, in a cohort of 3,670 patients and 14,655 visits.</p>
           </article>
 
           <details class="all-pubs">
