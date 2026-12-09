@@ -9,6 +9,7 @@
   <meta property="og:description" content="Machine learning scientist for single-cell, RNA and genomic data. Projects, publications and resume.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sachitsatyal.github.io/">
+  <meta property="og:image" content="https://sachitsatyal.github.io/files/sachit-satyal.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -166,23 +167,43 @@
     .stack { font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); margin: 0 0 .7rem; }
     .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-family: var(--sans); font-size: .9375rem; font-weight: 600; }
 
-    /* Area links under the hero */
-    .areas { display: flex; flex-wrap: wrap; gap: .5rem; margin: -1.2rem 0 2.4rem; font-family: var(--sans); font-size: .9375rem; }
-    .areas a { color: var(--ink); text-decoration: none; padding: .35rem .75rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); background: #fff; }
-    .areas a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+    /* Hero with portrait */
+    .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: start; }
+    .portrait { width: 15rem; height: 15rem; border-radius: 50%; object-fit: cover; display: block; background: #000; }
 
-    /* Project areas */
-    .area { scroll-margin-top: 1.5rem; }
-    .area + .area { margin-top: 3.25rem; padding-top: 2.25rem; border-top: 2px solid var(--ink); }
-    .area-h { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; color: var(--accent); margin: 0 0 1.5rem; }
-    .mini { padding-top: 1.4rem; margin-top: 1.4rem; border-top: 1px solid var(--rule); }
-    .area-h + .mini { border-top: 0; padding-top: 0; margin-top: 0; }
-    .project + .mini { margin-top: 0; padding-top: 2.25rem; }
-    .mini h4 { font-family: var(--sans); font-size: 1.125rem; font-weight: 700; margin: 0 0 .3rem; letter-spacing: -0.01em; }
-    .mini .status { font-weight: 500; font-size: .8125rem; color: var(--ink-soft); margin-left: .5rem; white-space: nowrap; }
+    /* Area filters */
+    .areas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.4rem; }
+    .areas button {
+      font: 500 .9375rem/1 var(--sans);
+      color: var(--ink);
+      background: #fff;
+      border: 0;
+      padding: .5rem .8rem;
+      border-radius: 999px;
+      box-shadow: inset 0 0 0 1px var(--rule);
+      cursor: pointer;
+    }
+    .areas button:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+    .areas button[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+
+    .section-intro { color: var(--ink-soft); margin: 0 0 2rem !important; }
+    .area-tag { font-family: var(--sans); font-size: .875rem; color: var(--accent); font-weight: 600; margin: 0 0 .6rem !important; }
+    [data-area][hidden] { display: none; }
+    .empty { color: var(--ink-soft); font-style: italic; }
+
+    /* Research entries */
+    .mini { padding-top: 1.6rem; margin-top: 1.6rem; border-top: 1px solid var(--rule); }
+    .section-intro + .mini, .mini.first-visible { border-top: 0; padding-top: 0; margin-top: 0; }
+    .project.first-visible { border-top: 0; padding-top: 0; }
+    .mini h3 { font-family: var(--sans); font-size: 1.2rem; font-weight: 700; margin: 0 0 .25rem; letter-spacing: -0.01em; line-height: 1.3; }
+    .mini .status { font-weight: 500; font-size: .875rem; color: var(--ink-soft); margin-left: .4rem; }
     .mini p { margin: 0 0 .45rem; }
     .mini .mini-result { color: var(--ink-soft); }
     .mini .links { margin-top: .4rem; }
+
+    .all-pubs { margin-top: 2.25rem; border-top: 2px solid var(--ink); padding-top: 1.25rem; }
+    .all-pubs summary { font-family: var(--sans); font-weight: 600; cursor: pointer; }
+    .all-pubs[open] summary { margin-bottom: 1.25rem; }
 
     /* Experience */
     .role { margin-bottom: 1.6rem; }
@@ -218,6 +239,8 @@
       .topnav { display: none; }
       .hero { padding: 3rem 0 2.5rem; }
       .track, .section { grid-template-columns: 1fr; }
+      .hero-top { grid-template-columns: 1fr; gap: 1.5rem; }
+      .portrait { width: 7.5rem; height: 7.5rem; grid-row: 1; }
       .track-label { padding-bottom: .9rem; }
       .section > h2 { position: static; margin-bottom: 1.1rem; }
       .section { padding: 2.5rem 0; }
@@ -235,8 +258,8 @@
       <a class="wordmark" href="#top">Sachit Satyal</a>
       <nav class="topnav" aria-label="Sections">
         <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
         <a href="#experience">Experience</a>
-        <a href="#publications">Publications</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -246,14 +269,20 @@
     <div class="wrap">
 
       <section class="hero" id="top" aria-labelledby="name">
+        <div class="hero-top">
+          <div>
         <h1 id="name">Sachit Satyal, Ph.D.</h1>
         <p class="lede">Machine learning scientist and engineer. I build models for single-cell, RNA and clinical data, and the systems that put them to work: LLM agents, retrieval pipelines, SQL warehouses and deployed apps.</p>
-        <nav class="areas" aria-label="Project areas">
-          <a href="#area-single-cell">Single-cell and drug response</a>
-          <a href="#area-rna">RNA and genomics</a>
-          <a href="#area-llm">LLM agents and retrieval</a>
-          <a href="#area-clinical">Clinical AI</a>
-        </nav>
+        <div class="areas" role="group" aria-label="Show work by area">
+          <button type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" data-filter="single-cell" aria-pressed="false">Single-cell and drug response</button>
+          <button type="button" data-filter="rna" aria-pressed="false">RNA and genomics</button>
+          <button type="button" data-filter="llm" aria-pressed="false">LLM agents and retrieval</button>
+          <button type="button" data-filter="clinical" aria-pressed="false">Clinical AI</button>
+        </div>
+          </div>
+          <img class="portrait" src="files/sachit-satyal.jpg" width="640" height="640" alt="Portrait of Sachit Satyal">
+        </div>
 
         <figure class="track" aria-label="The sequence of microRNA hsa-miR-21-5p with its seed region, bases 2 to 8, highlighted">
           <figcaption class="track-label">
@@ -285,11 +314,11 @@
       <section class="section" id="projects" aria-labelledby="projects-h">
         <h2 id="projects-h">Projects</h2>
         <div class="body">
+          <p class="section-intro">Tools I built end to end. Each one has documented code and a live demo you can try.</p>
 
-          <div class="area" id="area-single-cell">
-          <h3 class="area-h">Single-cell and drug response</h3>
-          <article class="project">
+          <article class="project" data-area="single-cell">
             <h3>ImmunoMap</h3>
+            <p class="area-tag">Single-cell and drug response</p>
             <p class="what">Labels every cell in a human blood single-cell RNA-seq file with its immune cell type, a calibrated confidence, and an Unknown flag for cells it should not trust.</p>
             <p class="result">Macro-F1 0.948 on donors it never saw, and 99.3% of cells labeled at 95% accuracy, against 81.9% for a standard baseline.</p>
             <ul>
@@ -305,35 +334,9 @@
             </div>
           </article>
 
-          <article class="project">
-            <h3>PARPi Resistance</h3>
-            <p class="what">Scores how far each cancer cell in a single-cell sample has adapted to the PARP inhibitor olaparib, and shows which pathways drive the score.</p>
-            <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to an unseen sequencing platform (AUROC 0.9999).</p>
-            <ul>
-              <li>Extends my published model to 31,762 cells from 3 ovarian cancer lines, choosing between ridge, gradient boosting and an attention network by a rule written before results.</li>
-              <li>A pre-registered tumor xenograft test missed its bar, so the release is scoped to cell lines and the model card says so.</li>
-              <li>Each tagged release retrains from raw data and publishes only if validation thresholds pass.</li>
-            </ul>
-            <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
-            <div class="links">
-              <a href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app">Live demo</a>
-              <a href="https://github.com/sachitsatyal/parpi-resistance">Code</a>
-              <a href="https://huggingface.co/sawcheet/parpi-resistance">Model card</a>
-            </div>
-          </article>
-
-          <article class="mini">
-            <h4>Dose-specific single-cell resistance model <span class="status">Published</span></h4>
-            <p>A hierarchical pathway, gene and cell graph attention autoencoder that models how ovarian cancer cells respond across olaparib doses.</p>
-            <p class="mini-result">Predicted a dose it never trained on (cosine similarity 0.98) and beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61).</p>
-            <div class="links"><a href="https://doi.org/10.1186/s12859-026-06564-3">Paper in BMC Bioinformatics</a></div>
-          </article>
-          </div>
-
-          <div class="area" id="area-rna">
-          <h3 class="area-h">RNA and genomics</h3>
-          <article class="project">
+          <article class="project" data-area="rna">
             <h3>SpongeScope</h3>
+            <p class="area-tag">RNA and genomics</p>
             <p class="what">Predicts which microRNAs a long non-coding RNA is likely to bind, ranked for lab follow-up, on a benchmark built so that memorized sequences cannot inflate the score.</p>
             <p class="result">Without seed-matched negatives, counting seed matches alone scores AUROC 0.88. With that shortcut removed, the model still finds about 2.7 true interactions in its top 10 candidates, where chance finds about 1.</p>
             <ul>
@@ -349,24 +352,9 @@
             </div>
           </article>
 
-          <article class="mini">
-            <h4>FALCON <span class="status">Under review, IEEE JBHI</span></h4>
-            <p>Predicts the functions of all 20,310 human lncRNAs from a 6-layer knowledge graph of 1.33M edges, using a graph attention network with uncertainty scores to pick which lncRNAs to test in the lab.</p>
-            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source.</p>
-          </article>
-
-          <article class="mini">
-            <h4>LncMiRPath <span class="status">Published</span></h4>
-            <p>A dual-encoder transformer that reads RNA sequence and secondary structure to predict lncRNA and microRNA interactions, trained on 400K curated pairs.</p>
-            <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark, the best of 3 published methods.</p>
-            <div class="links"><a href="https://doi.org/10.2174/0115748936395266251202055132">Paper in Current Bioinformatics</a></div>
-          </article>
-          </div>
-
-          <div class="area" id="area-llm">
-          <h3 class="area-h">LLM agents and retrieval</h3>
-          <article class="project">
+          <article class="project" data-area="llm">
             <h3>biomed-rag</h3>
+            <p class="area-tag">LLM agents and retrieval</p>
             <p class="what">Answers Alzheimer's research questions from PubMed with a citation for every claim, looks for opposing evidence on purpose, and declines when the evidence is not there.</p>
             <p class="result">The agent never gave up on an answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 unanswerable trap questions, and produced zero invalid citations.</p>
             <ul>
@@ -382,26 +370,80 @@
             </div>
           </article>
 
-          <article class="mini">
-            <h4>GAM-RAG <span class="status">AAIC 2026 poster</span></h4>
+          <article class="project" data-area="single-cell">
+            <h3>PARPi Resistance</h3>
+            <p class="area-tag">Single-cell and drug response</p>
+            <p class="what">Scores how far each cancer cell in a single-cell sample has adapted to the PARP inhibitor olaparib, and shows which pathways drive the score.</p>
+            <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to an unseen sequencing platform (AUROC 0.9999).</p>
+            <ul>
+              <li>Extends my published model to 31,762 cells from 3 ovarian cancer lines, choosing between ridge, gradient boosting and an attention network by a rule written before results.</li>
+              <li>A pre-registered tumor xenograft test missed its bar, so the release is scoped to cell lines and the model card says so.</li>
+              <li>Each tagged release retrains from raw data and publishes only if validation thresholds pass.</li>
+            </ul>
+            <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app">Live demo</a>
+              <a href="https://github.com/sachitsatyal/parpi-resistance">Code</a>
+              <a href="https://huggingface.co/sawcheet/parpi-resistance">Model card</a>
+            </div>
+          </article>
+
+          <p class="empty" hidden>No projects in this area. See Research below.</p>
+        </div>
+      </section>
+
+      <section class="section" id="research" aria-labelledby="research-h">
+        <h2 id="research-h">Research</h2>
+        <div class="body">
+          <p class="section-intro">Academic work from my Ph.D. and postdoc. The papers describe the methods; the code is research code and not packaged for public use.</p>
+
+          <article class="mini" data-area="single-cell">
+            <h3>Dose-specific single-cell resistance model <span class="status">BMC Bioinformatics, 2026</span></h3>
+            <p class="area-tag">Single-cell and drug response</p>
+            <p>A hierarchical pathway, gene and cell graph attention autoencoder that models how ovarian cancer cells respond across olaparib doses. PARPi Resistance, under Projects, turns this work into a tool.</p>
+            <p class="mini-result">Predicted a dose it never trained on (cosine similarity 0.98) and beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61).</p>
+            <div class="links"><a href="https://doi.org/10.1186/s12859-026-06564-3">Read the paper</a></div>
+          </article>
+
+          <article class="mini" data-area="rna">
+            <h3>LncMiRPath <span class="status">Current Bioinformatics, 2026</span></h3>
+            <p class="area-tag">RNA and genomics</p>
+            <p>A dual-encoder transformer that reads RNA sequence and secondary structure to predict lncRNA and microRNA interactions, trained on 400K curated pairs. SpongeScope, under Projects, re-tests this approach on a stricter benchmark.</p>
+            <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark, the best of 3 published methods.</p>
+            <div class="links"><a href="https://doi.org/10.2174/0115748936395266251202055132">Read the paper</a></div>
+          </article>
+
+          <article class="mini" data-area="rna">
+            <h3>FALCON <span class="status">Under review, IEEE JBHI</span></h3>
+            <p class="area-tag">RNA and genomics</p>
+            <p>Predicts the functions of all 20,310 human lncRNAs from a 6-layer knowledge graph of 1.33M edges, using a graph attention network with uncertainty scores to pick which lncRNAs to test in the lab.</p>
+            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source.</p>
+          </article>
+
+          <article class="mini" data-area="llm">
+            <h3>GAM-RAG <span class="status">AAIC 2026 poster</span></h3>
+            <p class="area-tag">LLM agents and retrieval</p>
             <p>An 8-agent retrieval system on Llama 3 70B, with orchestration I wrote from scratch, that annotates Alzheimer’s-related lncRNAs using FALCON’s graph embeddings and flags answers it is unsure of.</p>
           </article>
 
-          <article class="mini">
-            <h4>Tutoring agents at Bhasha <span class="status">Shipped, 2025 to 2026</span></h4>
-            <p>Four LLM agents I shipped for personalized lessons, adaptive learning paths and conversation practice, plus speech recognition and pronunciation feedback.</p>
-            <p class="mini-result">Responses under 2 seconds and 20% lower inference cost after moving serving to Groq, in an app with 70,000+ downloads.</p>
-          </article>
-          </div>
-
-          <div class="area" id="area-clinical">
-          <h3 class="area-h">Clinical AI</h3>
-          <article class="mini">
-            <h4>Alzheimer’s disease progression <span class="status">In progress at Baylor</span></h4>
+          <article class="mini" data-area="clinical">
+            <h3>Alzheimer’s disease progression <span class="status">In progress at Baylor</span></h3>
+            <p class="area-tag">Clinical AI</p>
             <p>Time-aware transformer and neural ODE models that forecast daily function, behavior and cognition and find patient subtypes in a longitudinal cohort of 3,670 patients and 14,655 clinic visits.</p>
           </article>
-          </div>
 
+          <details class="all-pubs">
+            <summary>Full publication list (6)</summary>
+          <ul class="pubs">
+            <li><span class="title">Attention-based hierarchical graph autoencoder for dose-specific single-cell resistance dynamics.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06564-3">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
+            <li><span class="title">LncMiRPath: a transformer-based deep learning framework for lncRNA–miRNA interaction prediction.</span> <span class="venue">Current Bioinformatics</span>, 2026. <a href="https://doi.org/10.2174/0115748936395266251202055132">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Gao J.</span></li>
+            <li><span class="title">FALCON: a graph-based deep learning framework for lncRNA functional annotation via cross-layer attention.</span> Under review, <span class="venue">IEEE Journal of Biomedical and Health Informatics</span>. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
+            <li><span class="title">GAM-RAG: a multi-agent AI system for functional annotation of Alzheimer's disease-associated lncRNAs.</span> Poster, <span class="venue">Alzheimer's Association International Conference</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Kuo Y.-F., Raji M., Fang X., Gao J.</span></li>
+            <li><span class="title">DAG-VAERL: a causal inference method for building causal gene regulatory networks.</span> <span class="venue">BioData Mining</span>, 2026. <a href="https://doi.org/10.1186/s13040-026-00571-z">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Kuo Y.-F., Gao J.</span></li>
+            <li><span class="title">Transcriptome Graph Transformer: an unsupervised graph transformer for transcriptome data analysis.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06458-4">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Gao J.</span></li>
+          </ul>
+            <p><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">Google Scholar profile</a></p>
+          </details>
         </div>
       </section>
 
@@ -423,21 +465,6 @@
             <p class="org">University of Texas at Arlington</p>
             <p>Built graph neural networks and transformers for lncRNA annotation, RNA interaction prediction and single-cell drug response, including an 8-agent retrieval system presented at AAIC 2026. Taught 5 computer science courses.</p>
           </div>
-        </div>
-      </section>
-
-      <section class="section" id="publications" aria-labelledby="publications-h">
-        <h2 id="publications-h">Publications</h2>
-        <div class="body">
-          <ul class="pubs">
-            <li><span class="title">Attention-based hierarchical graph autoencoder for dose-specific single-cell resistance dynamics.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06564-3">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
-            <li><span class="title">LncMiRPath: a transformer-based deep learning framework for lncRNA–miRNA interaction prediction.</span> <span class="venue">Current Bioinformatics</span>, 2026. <a href="https://doi.org/10.2174/0115748936395266251202055132">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Gao J.</span></li>
-            <li><span class="title">FALCON: a graph-based deep learning framework for lncRNA functional annotation via cross-layer attention.</span> Under review, <span class="venue">IEEE Journal of Biomedical and Health Informatics</span>. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
-            <li><span class="title">GAM-RAG: a multi-agent AI system for functional annotation of Alzheimer's disease-associated lncRNAs.</span> Poster, <span class="venue">Alzheimer's Association International Conference</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Kuo Y.-F., Raji M., Fang X., Gao J.</span></li>
-            <li><span class="title">DAG-VAERL: a causal inference method for building causal gene regulatory networks.</span> <span class="venue">BioData Mining</span>, 2026. <a href="https://doi.org/10.1186/s13040-026-00571-z">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Kuo Y.-F., Gao J.</span></li>
-            <li><span class="title">Transcriptome Graph Transformer: an unsupervised graph transformer for transcriptome data analysis.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06458-4">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Gao J.</span></li>
-          </ul>
-          <p style="margin-top:1.25rem"><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">All publications on Google Scholar</a></p>
         </div>
       </section>
 
@@ -492,6 +519,29 @@
       }
       html += '<span class="seed"></span><span class="seed-note">seed</span>';
       el.innerHTML = html;
+    })();
+
+    // Area filters: show only projects and research in the chosen area.
+    (function () {
+      var buttons = document.querySelectorAll(".areas button");
+      var items = document.querySelectorAll("[data-area]");
+      function apply(area) {
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.filter === area)); });
+        items.forEach(function (it) { it.hidden = !(area === "all" || it.dataset.area === area); });
+        document.querySelectorAll("#projects .body, #research .body").forEach(function (body) {
+          var shown = body.querySelectorAll("[data-area]:not([hidden])");
+          body.querySelectorAll(".first-visible").forEach(function (x) { x.classList.remove("first-visible"); });
+          if (shown[0]) shown[0].classList.add("first-visible");
+          var empty = body.querySelector(".empty");
+          if (empty) empty.hidden = shown.length > 0;
+        });
+      }
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () {
+          apply(b.dataset.filter);
+          if (b.dataset.filter !== "all") document.getElementById("projects").scrollIntoView({ block: "start" });
+        });
+      });
     })();
   </script>
 </body>
