@@ -131,6 +131,7 @@
     .btn:hover { background: #24384A; }
     .btn.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
     .btn.secondary:hover { background: var(--accent-wash); }
+    .profile-links { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-family: var(--sans); font-size: .9375rem; font-weight: 600; }
 
     /* Sections laid out like browser tracks: label column + content */
     .section { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 0 1.5rem; padding: 3.25rem 0; border-top: 1px solid var(--rule); }
@@ -303,6 +304,12 @@
           <a class="btn secondary" href="files/Sachit_Satyal_Resume_Engineer.pdf">Resume: ML engineer roles</a>
           <a href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
         </div>
+        <ul class="profile-links" aria-label="Profiles">
+          <li><a href="https://github.com/sachitsatyal">GitHub</a></li>
+          <li><a href="https://linkedin.com/in/sachit-satyal">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">Google Scholar</a></li>
+          <li><a href="https://huggingface.co/sawcheet">Hugging Face</a></li>
+        </ul>
       </section>
 
       <section class="section" id="about" aria-labelledby="about-h">
