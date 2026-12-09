@@ -453,9 +453,10 @@
                   <summary>How I built it</summary>
             <ul>
               <li>A LangGraph agent plans its searches, grades the evidence, and chooses between a FAISS index of 1,982 abstracts and live PubMed.</li>
+              <li>Picks its search tool through native LLM function calling, and includes an MCP server so Claude Desktop and Claude Code can use its search and cited-answer tools.</li>
               <li>Runs as a FastAPI service in Docker with latency monitoring, rate limits and prompt-injection defenses.</li>
             </ul>
-            <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
+            <p class="stack">LangGraph, function calling, MCP, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
                 </details>
             <div class="links">
               <a href="https://huggingface.co/spaces/sawcheet/biomed-rag">Live demo</a>
