@@ -206,6 +206,12 @@
     .all-pubs summary { font-family: var(--sans); font-weight: 600; cursor: pointer; }
     .all-pubs[open] summary { margin-bottom: 1.25rem; }
 
+    .shot { display: block; margin: .3rem 0 1rem; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px var(--rule); background: #111; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot:hover { box-shadow: 0 0 0 2px var(--accent); }
+    .certs { margin: .4rem 0 0; padding-left: 1.15rem; }
+    .certs li { margin-bottom: .3rem; }
+
     /* Experience */
     .role { margin-bottom: 1.6rem; }
     .role:last-child { margin-bottom: 0; }
@@ -331,6 +337,7 @@
             <h3>ImmunoMap</h3>
             <p class="area-tag">Single-cell and drug response</p>
             <p class="what">Labels every immune cell in a blood single-cell sample, says how sure it is, and flags the cells it should not trust.</p>
+            <a class="shot" href="https://huggingface.co/spaces/sawcheet/immunomap"><img src="files/shots/immunomap.webp" width="1200" height="558" loading="lazy" alt="ImmunoMap demo: 2,000 example cells annotated in 44 seconds, with a bar chart of cells per type and a table of labels and confidence scores"></a>
             <p class="result">On donors it never saw, it labels 99.3% of cells at 95% accuracy. A standard classifier manages 81.9%.</p>
             <ul>
               <li>Chose scANVI over a 104M-parameter foundation model on evidence: more accurate (macro-F1 0.948 vs 0.933) and about 100 times cheaper to serve.</li>
@@ -348,6 +355,7 @@
             <h3>SpongeScope</h3>
             <p class="area-tag">RNA and genomics</p>
             <p class="what">Ranks which microRNAs a long non-coding RNA is likely to bind, on a benchmark built so scores cannot be inflated.</p>
+            <a class="shot" href="https://huggingface.co/spaces/sawcheet/spongescope"><img src="files/shots/spongescope.webp" width="1200" height="381" loading="lazy" alt="SpongeScope demo: looking up one lncRNA and microRNA pair shows its predicted probability, candidate seed sites and rank"></a>
             <p class="result">Showed that counting seed matches alone scores AUROC 0.88 on the usual setup. With that shortcut removed, SpongeScope finds about 2.7 true interactions in its top 10, where chance finds 1.</p>
             <ul>
               <li>Built a dbt warehouse (23 SQL models, 58 tests) that runs on DuckDB and Snowflake; comparing the two engines caught a bug that had mis-scored 1,874 pairs.</li>
@@ -366,6 +374,7 @@
             <h3>biomed-rag</h3>
             <p class="area-tag">LLM agents and retrieval</p>
             <p class="what">Answers Alzheimer’s research questions with a PubMed citation for every claim, and says “I don’t know” when the evidence is not there.</p>
+            <a class="shot" href="https://huggingface.co/spaces/sawcheet/biomed-rag"><img src="files/shots/biomedrag.webp" width="820" height="715" loading="lazy" alt="biomed-rag demo: an answer on whether anti-amyloid antibodies slow cognitive decline, presenting evidence on both sides with PubMed citations"></a>
             <p class="result">Answered every answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 trick questions, and made zero invalid citations.</p>
             <ul>
               <li>A LangGraph agent plans its searches, grades the evidence, and chooses between a FAISS index of 1,982 abstracts and live PubMed.</li>
@@ -383,6 +392,7 @@
             <h3>PARPi Resistance</h3>
             <p class="area-tag">Single-cell and drug response</p>
             <p class="what">Scores how far each ovarian cancer cell has adapted to the drug olaparib, and shows which pathways drive the score.</p>
+            <a class="shot" href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app"><img src="files/shots/parpi.webp" width="1200" height="698" loading="lazy" alt="PARPi Resistance demo: adaptation scores for untreated, 10 µM and 320 µM samples, rising from 0.09 to 0.69, with a histogram of per-cell scores"></a>
             <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99).</p>
             <ul>
               <li>When a pre-registered tumor test missed its bar, I scoped the release to cell lines instead of tuning until it passed.</li>
@@ -489,6 +499,13 @@
             <div class="role-head"><h3>B.E., Computer Science and Engineering</h3><span class="when">2016 to 2020</span></div>
             <p class="org">Kathmandu Engineering College, Nepal</p>
             <p>Graduated top of my class with 80%. Full scholarship awarded through the national entrance exam of the Institute of Engineering.</p>
+          </div>
+          <div class="role">
+            <div class="role-head"><h3>Certifications</h3></div>
+            <ul class="certs">
+              <li><a href="https://www.deeplearning.ai/certificates/a03f466f-7fc6-4bc7-ae76-e9313e8bd44f">Retrieval Augmented Generation (RAG)</a>, DeepLearning.AI, 2026</li>
+              <li><a href="https://www.deeplearning.ai/accomplishments/e1b3b088-44e1-464f-b436-403ab0db9a93">ChatGPT Prompt Engineering for Developers</a>, DeepLearning.AI and OpenAI, 2026</li>
+            </ul>
           </div>
         </div>
       </section>
