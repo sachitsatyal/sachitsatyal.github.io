@@ -166,6 +166,24 @@
     .stack { font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); margin: 0 0 .7rem; }
     .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-family: var(--sans); font-size: .9375rem; font-weight: 600; }
 
+    /* Area links under the hero */
+    .areas { display: flex; flex-wrap: wrap; gap: .5rem; margin: -1.2rem 0 2.4rem; font-family: var(--sans); font-size: .9375rem; }
+    .areas a { color: var(--ink); text-decoration: none; padding: .35rem .75rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--rule); background: #fff; }
+    .areas a:hover { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+
+    /* Project areas */
+    .area { scroll-margin-top: 1.5rem; }
+    .area + .area { margin-top: 3.25rem; padding-top: 2.25rem; border-top: 2px solid var(--ink); }
+    .area-h { font-family: var(--sans); font-size: 1.0625rem; font-weight: 600; color: var(--accent); margin: 0 0 1.5rem; }
+    .mini { padding-top: 1.4rem; margin-top: 1.4rem; border-top: 1px solid var(--rule); }
+    .area-h + .mini { border-top: 0; padding-top: 0; margin-top: 0; }
+    .project + .mini { margin-top: 0; padding-top: 2.25rem; }
+    .mini h4 { font-family: var(--sans); font-size: 1.125rem; font-weight: 700; margin: 0 0 .3rem; letter-spacing: -0.01em; }
+    .mini .status { font-weight: 500; font-size: .8125rem; color: var(--ink-soft); margin-left: .5rem; white-space: nowrap; }
+    .mini p { margin: 0 0 .45rem; }
+    .mini .mini-result { color: var(--ink-soft); }
+    .mini .links { margin-top: .4rem; }
+
     /* Experience */
     .role { margin-bottom: 1.6rem; }
     .role:last-child { margin-bottom: 0; }
@@ -229,7 +247,13 @@
 
       <section class="hero" id="top" aria-labelledby="name">
         <h1 id="name">Sachit Satyal, Ph.D.</h1>
-        <p class="lede">I build machine learning models for single-cell, RNA and genomic data, test them on data they have never seen, and ship them as tools other scientists can use.</p>
+        <p class="lede">Machine learning scientist and engineer. I build models for single-cell, RNA and clinical data, and the systems that put them to work: LLM agents, retrieval pipelines, SQL warehouses and deployed apps.</p>
+        <nav class="areas" aria-label="Project areas">
+          <a href="#area-single-cell">Single-cell and drug response</a>
+          <a href="#area-rna">RNA and genomics</a>
+          <a href="#area-llm">LLM agents and retrieval</a>
+          <a href="#area-clinical">Clinical AI</a>
+        </nav>
 
         <figure class="track" aria-label="The sequence of microRNA hsa-miR-21-5p with its seed region, bases 2 to 8, highlighted">
           <figcaption class="track-label">
@@ -251,9 +275,10 @@
       <section class="section" id="about" aria-labelledby="about-h">
         <h2 id="about-h">About</h2>
         <div class="body">
-          <p>I am a postdoctoral researcher at Baylor University. I earned my Ph.D. in Computer Science and Engineering at the University of Texas at Arlington in 2026, working on graph neural networks and transformers for functional genomics and drug response. That work produced 6 publications, 3 as first author.</p>
+          <p>I am a postdoctoral researcher at Baylor University with a Ph.D. in Computer Science and Engineering from the University of Texas at Arlington (2026). My work spans four areas: single-cell analysis and drug response, RNA and genomics, LLM agents and retrieval, and clinical forecasting. It has produced 6 publications, 3 as first author, and four public tools with live demos.</p>
+          <p>I work across the whole stack. On the science side that means graph neural networks, transformers, foundation-model fine-tuning and calibrated uncertainty. On the engineering side it means SQL and dbt warehouses on Snowflake, FastAPI services, Docker, CI/CD and release gates, plus LLM agents I shipped to a language-learning app with 70,000+ downloads.</p>
           <p>Most of my projects start the same way: find the shortcut a model could use to look good, then build an evaluation that takes it away. Held-out donors, held-out cell lines, clustered sequences and pre-registered tests are how I know a result will hold up outside my own data.</p>
-          <p>I am looking for scientist and machine learning engineer roles in biotech, pharma and research institutes, and I am open to relocating anywhere in the US.</p>
+          <p>I am looking for scientist and machine learning engineer roles in biotech, pharma, healthcare AI and research institutes, and I am open to relocating anywhere in the US.</p>
         </div>
       </section>
 
@@ -261,6 +286,8 @@
         <h2 id="projects-h">Projects</h2>
         <div class="body">
 
+          <div class="area" id="area-single-cell">
+          <h3 class="area-h">Single-cell and drug response</h3>
           <article class="project">
             <h3>ImmunoMap</h3>
             <p class="what">Labels every cell in a human blood single-cell RNA-seq file with its immune cell type, a calibrated confidence, and an Unknown flag for cells it should not trust.</p>
@@ -275,40 +302,6 @@
               <a href="https://huggingface.co/spaces/sawcheet/immunomap">Live demo</a>
               <a href="https://github.com/sachitsatyal/Immunomap">Code</a>
               <a href="https://huggingface.co/sawcheet/immunomap-scanvi-v1">Model card</a>
-            </div>
-          </article>
-
-          <article class="project">
-            <h3>SpongeScope</h3>
-            <p class="what">Predicts which microRNAs a long non-coding RNA is likely to bind, ranked for lab follow-up, on a benchmark built so that memorized sequences cannot inflate the score.</p>
-            <p class="result">Without seed-matched negatives, counting seed matches alone scores AUROC 0.88. With that shortcut removed, the model still finds about 2.7 true interactions in its top 10 candidates, where chance finds about 1.</p>
-            <ul>
-              <li>Site-level attention model using RNA-FM embeddings (698K parameters): AUROC 0.841, calibration error 0.009, matching the strongest gradient-boosting baseline. I report the gain as within error bars, along with 3 negative results.</li>
-              <li>Built the data layer as a dbt warehouse of 23 SQL models and 58 tests that runs identically on DuckDB and Snowflake. Running both engines surfaced a NULL-handling bug that had mis-scored 1,874 pairs.</li>
-            </ul>
-            <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
-            <div class="links">
-              <a href="https://huggingface.co/spaces/sawcheet/spongescope">Live demo</a>
-              <a href="https://github.com/sachitsatyal/spongescope">Code</a>
-              <a href="https://huggingface.co/sawcheet/spongescope">Model card</a>
-              <a href="https://dagshub.com/sachitsatyal/spongescope">Data and experiments</a>
-            </div>
-          </article>
-
-          <article class="project">
-            <h3>biomed-rag</h3>
-            <p class="what">Answers Alzheimer's research questions from PubMed with a citation for every claim, looks for opposing evidence on purpose, and declines when the evidence is not there.</p>
-            <p class="result">The agent never gave up on an answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 unanswerable trap questions, and produced zero invalid citations.</p>
-            <ul>
-              <li>A LangGraph agent plans queries, grades the evidence it finds, and chooses between a local FAISS index of 1,982 abstracts and live PubMed search.</li>
-              <li>Benchmarked BM25, dense, hybrid and two rerankers. A biomedical reranker scored best but took 10 seconds a query, so dense retrieval (24 ms) ships by default.</li>
-              <li>Served with FastAPI and Docker, with latency monitoring, rate limiting and prompt-injection defenses.</li>
-            </ul>
-            <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
-            <div class="links">
-              <a href="https://huggingface.co/spaces/sawcheet/biomed-rag">Live demo</a>
-              <a href="https://github.com/sachitsatyal/biomed-rag">Code</a>
-              <a href="https://sawcheet-biomed-rag.hf.space/docs">API docs</a>
             </div>
           </article>
 
@@ -329,6 +322,86 @@
             </div>
           </article>
 
+          <article class="mini">
+            <h4>Dose-specific single-cell resistance model <span class="status">Published</span></h4>
+            <p>A hierarchical pathway, gene and cell graph attention autoencoder that models how ovarian cancer cells respond across olaparib doses.</p>
+            <p class="mini-result">Predicted a dose it never trained on (cosine similarity 0.98) and beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61).</p>
+            <div class="links"><a href="https://doi.org/10.1186/s12859-026-06564-3">Paper in BMC Bioinformatics</a></div>
+          </article>
+          </div>
+
+          <div class="area" id="area-rna">
+          <h3 class="area-h">RNA and genomics</h3>
+          <article class="project">
+            <h3>SpongeScope</h3>
+            <p class="what">Predicts which microRNAs a long non-coding RNA is likely to bind, ranked for lab follow-up, on a benchmark built so that memorized sequences cannot inflate the score.</p>
+            <p class="result">Without seed-matched negatives, counting seed matches alone scores AUROC 0.88. With that shortcut removed, the model still finds about 2.7 true interactions in its top 10 candidates, where chance finds about 1.</p>
+            <ul>
+              <li>Site-level attention model using RNA-FM embeddings (698K parameters): AUROC 0.841, calibration error 0.009, matching the strongest gradient-boosting baseline. I report the gain as within error bars, along with 3 negative results.</li>
+              <li>Built the data layer as a dbt warehouse of 23 SQL models and 58 tests that runs identically on DuckDB and Snowflake. Running both engines surfaced a NULL-handling bug that had mis-scored 1,874 pairs.</li>
+            </ul>
+            <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/spongescope">Live demo</a>
+              <a href="https://github.com/sachitsatyal/spongescope">Code</a>
+              <a href="https://huggingface.co/sawcheet/spongescope">Model card</a>
+              <a href="https://dagshub.com/sachitsatyal/spongescope">Data and experiments</a>
+            </div>
+          </article>
+
+          <article class="mini">
+            <h4>FALCON <span class="status">Under review, IEEE JBHI</span></h4>
+            <p>Predicts the functions of all 20,310 human lncRNAs from a 6-layer knowledge graph of 1.33M edges, using a graph attention network with uncertainty scores to pick which lncRNAs to test in the lab.</p>
+            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source.</p>
+          </article>
+
+          <article class="mini">
+            <h4>LncMiRPath <span class="status">Published</span></h4>
+            <p>A dual-encoder transformer that reads RNA sequence and secondary structure to predict lncRNA and microRNA interactions, trained on 400K curated pairs.</p>
+            <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark, the best of 3 published methods.</p>
+            <div class="links"><a href="https://doi.org/10.2174/0115748936395266251202055132">Paper in Current Bioinformatics</a></div>
+          </article>
+          </div>
+
+          <div class="area" id="area-llm">
+          <h3 class="area-h">LLM agents and retrieval</h3>
+          <article class="project">
+            <h3>biomed-rag</h3>
+            <p class="what">Answers Alzheimer's research questions from PubMed with a citation for every claim, looks for opposing evidence on purpose, and declines when the evidence is not there.</p>
+            <p class="result">The agent never gave up on an answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 unanswerable trap questions, and produced zero invalid citations.</p>
+            <ul>
+              <li>A LangGraph agent plans queries, grades the evidence it finds, and chooses between a local FAISS index of 1,982 abstracts and live PubMed search.</li>
+              <li>Benchmarked BM25, dense, hybrid and two rerankers. A biomedical reranker scored best but took 10 seconds a query, so dense retrieval (24 ms) ships by default.</li>
+              <li>Served with FastAPI and Docker, with latency monitoring, rate limiting and prompt-injection defenses.</li>
+            </ul>
+            <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/biomed-rag">Live demo</a>
+              <a href="https://github.com/sachitsatyal/biomed-rag">Code</a>
+              <a href="https://sawcheet-biomed-rag.hf.space/docs">API docs</a>
+            </div>
+          </article>
+
+          <article class="mini">
+            <h4>GAM-RAG <span class="status">AAIC 2026 poster</span></h4>
+            <p>An 8-agent retrieval system on Llama 3 70B, with orchestration I wrote from scratch, that annotates Alzheimer’s-related lncRNAs using FALCON’s graph embeddings and flags answers it is unsure of.</p>
+          </article>
+
+          <article class="mini">
+            <h4>Tutoring agents at Bhasha <span class="status">Shipped, 2025 to 2026</span></h4>
+            <p>Four LLM agents I shipped for personalized lessons, adaptive learning paths and conversation practice, plus speech recognition and pronunciation feedback.</p>
+            <p class="mini-result">Responses under 2 seconds and 20% lower inference cost after moving serving to Groq, in an app with 70,000+ downloads.</p>
+          </article>
+          </div>
+
+          <div class="area" id="area-clinical">
+          <h3 class="area-h">Clinical AI</h3>
+          <article class="mini">
+            <h4>Alzheimer’s disease progression <span class="status">In progress at Baylor</span></h4>
+            <p>Time-aware transformer and neural ODE models that forecast daily function, behavior and cognition and find patient subtypes in a longitudinal cohort of 3,670 patients and 14,655 clinic visits.</p>
+          </article>
+          </div>
+
         </div>
       </section>
 
@@ -343,7 +416,7 @@
           <div class="role">
             <div class="role-head"><h3>AI Research Engineer</h3><span class="when">Jan 2025 to May 2026</span></div>
             <p class="org">Bhasha, a multilingual language-learning app, remote</p>
-            <p>Shipped 4 LLM tutoring agents with responses under 2 seconds, cut inference cost 20% by moving serving to Groq, and built speech recognition and pronunciation feedback pipelines for an app with 70,000+ downloads.</p>
+            <p>Shipped 4 LLM tutoring agents, speech and pronunciation pipelines, and FastAPI, Django and Node.js backends on AWS for an app in 11 languages.</p>
           </div>
           <div class="role">
             <div class="role-head"><h3>Graduate Research and Teaching Assistant</h3><span class="when">Aug 2021 to May 2026</span></div>
@@ -357,12 +430,12 @@
         <h2 id="publications-h">Publications</h2>
         <div class="body">
           <ul class="pubs">
-            <li><span class="title">Attention-based hierarchical graph autoencoder for dose-specific single-cell resistance dynamics.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
-            <li><span class="title">LncMiRPath: a transformer-based deep learning framework for lncRNA–miRNA interaction prediction.</span> <span class="venue">Current Bioinformatics</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Gao J.</span></li>
+            <li><span class="title">Attention-based hierarchical graph autoencoder for dose-specific single-cell resistance dynamics.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06564-3">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
+            <li><span class="title">LncMiRPath: a transformer-based deep learning framework for lncRNA–miRNA interaction prediction.</span> <span class="venue">Current Bioinformatics</span>, 2026. <a href="https://doi.org/10.2174/0115748936395266251202055132">DOI</a> <span class="authors"><span class="me">Satyal S.</span>, Gao J.</span></li>
             <li><span class="title">FALCON: a graph-based deep learning framework for lncRNA functional annotation via cross-layer attention.</span> Under review, <span class="venue">IEEE Journal of Biomedical and Health Informatics</span>. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
             <li><span class="title">GAM-RAG: a multi-agent AI system for functional annotation of Alzheimer's disease-associated lncRNAs.</span> Poster, <span class="venue">Alzheimer's Association International Conference</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Kuo Y.-F., Raji M., Fang X., Gao J.</span></li>
-            <li><span class="title">DAG-VAERL: a causal inference method for building causal gene regulatory networks.</span> <span class="venue">BioData Mining</span>, 2026. <span class="authors">Long T., <span class="me">Satyal S.</span>, Kuo Y.-F., Gao J.</span></li>
-            <li><span class="title">Transcriptome Graph Transformer: an unsupervised graph transformer for transcriptome data analysis.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <span class="authors">Long T., <span class="me">Satyal S.</span>, Gao J.</span></li>
+            <li><span class="title">DAG-VAERL: a causal inference method for building causal gene regulatory networks.</span> <span class="venue">BioData Mining</span>, 2026. <a href="https://doi.org/10.1186/s13040-026-00571-z">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Kuo Y.-F., Gao J.</span></li>
+            <li><span class="title">Transcriptome Graph Transformer: an unsupervised graph transformer for transcriptome data analysis.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <a href="https://doi.org/10.1186/s12859-026-06458-4">DOI</a> <span class="authors">Long T., <span class="me">Satyal S.</span>, Gao J.</span></li>
           </ul>
           <p style="margin-top:1.25rem"><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">All publications on Google Scholar</a></p>
         </div>
