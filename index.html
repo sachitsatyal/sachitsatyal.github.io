@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sachit Satyal, Ph.D. | Machine learning for single-cell and RNA biology</title>
+  <meta name="description" content="Sachit Satyal, Ph.D. Machine learning scientist building deep learning models and deployed tools for single-cell, RNA and genomic data.">
+  <meta property="og:title" content="Sachit Satyal, Ph.D.">
+  <meta property="og:description" content="Machine learning scientist for single-cell, RNA and genomic data. Projects, publications and resume.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sachitsatyal.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F5F8FA;
+      --ink: #14202B;
+      --ink-soft: #4A5866;
+      --rule: #D5DEE5;
+      --accent: #0E7569;
+      --accent-wash: #E1F0EE;
+      --base-a: #2E8B3E;
+      --base-c: #2B62A8;
+      --base-g: #B87700;
+      --base-u: #C2342F;
+      --label-col: 11rem;
+      --sans: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+    .skip { position: absolute; left: -999px; top: 0; }
+    .skip:focus { left: 1rem; top: 1rem; background: var(--ink); color: var(--paper); padding: .5rem .75rem; z-index: 10; }
+
+    .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Top bar */
+    .topbar { border-bottom: 1px solid var(--rule); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
+    .wordmark { font-family: var(--sans); font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
+    .topnav { display: flex; gap: 1.4rem; font-family: var(--sans); font-size: .9375rem; }
+    .topnav a { color: var(--ink-soft); text-decoration: none; }
+    .topnav a:hover { color: var(--ink); }
+
+    /* Hero */
+    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero h1 {
+      font-family: var(--sans);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin: 0 0 1.1rem;
+    }
+    .hero .lede {
+      font-size: clamp(1.15rem, 2vw, 1.35rem);
+      line-height: 1.5;
+      max-width: 38rem;
+      margin: 0 0 2.6rem;
+      color: var(--ink);
+    }
+
+    /* Sequence track */
+    .track {
+      margin: 0 0 2.2rem;
+      display: grid;
+      grid-template-columns: var(--label-col) 1fr;
+      align-items: end;
+      gap: 0 1.5rem;
+      padding: 1.25rem 0 1.1rem;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .track-label { font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); line-height: 1.35; padding-bottom: .35rem; }
+    .track-label strong { display: block; color: var(--ink); font-weight: 600; font-size: .9375rem; }
+    .seq-scroll { overflow-x: auto; padding-bottom: .2rem; }
+    .seq { position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1.55rem; font-family: var(--mono); }
+    .ruler { grid-row: 1; font-size: .6875rem; color: var(--ink-soft); text-align: center; height: 1.2rem; }
+    .tick { grid-row: 2; height: .45rem; border-left: 1px solid var(--rule); margin-left: 50%; }
+    .base { grid-row: 3; text-align: center; font-size: 1.35rem; font-weight: 500; line-height: 2.1rem; }
+    .b-A { color: var(--base-a); } .b-C { color: var(--base-c); } .b-G { color: var(--base-g); } .b-U { color: var(--base-u); }
+    .seed {
+      grid-row: 3;
+      grid-column: 2 / span 7;
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      background: rgba(20, 32, 43, .045);
+      pointer-events: none;
+    }
+    .seed-note { grid-row: 4; grid-column: 2 / span 7; font-family: var(--sans); font-size: .75rem; color: var(--ink); text-align: center; padding-top: .3rem; white-space: nowrap; }
+
+    /* One orchestrated load moment: bases reveal, then the seed box appears */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .base { opacity: 0; transform: translateY(4px); animation: baseIn .32s ease-out forwards; animation-delay: calc(var(--i) * 45ms + 150ms); }
+      .js .seed, .js .seed-note { opacity: 0; animation: seedIn .5s ease-out forwards; animation-delay: 1.35s; }
+    }
+    @keyframes baseIn { to { opacity: 1; transform: none; } }
+    @keyframes seedIn { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: none; } }
+
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; font-family: var(--sans); font-size: 1rem; }
+    .btn {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper);
+      padding: .7rem 1.15rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn:hover { background: #24384A; }
+    .btn.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .btn.secondary:hover { background: var(--accent-wash); }
+
+    /* Sections laid out like browser tracks: label column + content */
+    .section { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 0 1.5rem; padding: 3.25rem 0; border-top: 1px solid var(--rule); }
+    .section > h2 {
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      margin: .2rem 0 0;
+      position: sticky;
+      top: 1.25rem;
+      align-self: start;
+      color: var(--ink);
+    }
+    .section .body { max-width: 44rem; }
+    .section p { margin: 0 0 1rem; }
+    .section p:last-child { margin-bottom: 0; }
+
+    /* Projects */
+    .project { padding: 0 0 2.25rem; }
+    .project + .project { padding-top: 2.25rem; border-top: 1px solid var(--rule); }
+    .project:last-child { padding-bottom: 0; }
+    .project h3 { font-family: var(--sans); font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; margin: 0 0 .35rem; line-height: 1.2; }
+    .project .what { margin: 0 0 .85rem; font-size: 1.0625rem; }
+    .result {
+      margin: 0 0 .9rem;
+      padding: .7rem .95rem;
+      background: var(--accent-wash);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      font-size: 1rem;
+    }
+    .project ul { margin: 0 0 .9rem; padding-left: 1.15rem; }
+    .project li { margin-bottom: .3rem; }
+    .stack { font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); margin: 0 0 .7rem; }
+    .links { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; font-family: var(--sans); font-size: .9375rem; font-weight: 600; }
+
+    /* Experience */
+    .role { margin-bottom: 1.6rem; }
+    .role:last-child { margin-bottom: 0; }
+    .role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; font-family: var(--sans); }
+    .role-head h3 { font-size: 1.125rem; font-weight: 600; margin: 0; }
+    .role-head .when { color: var(--ink-soft); font-size: .9375rem; }
+    .role .org { font-family: var(--sans); color: var(--ink-soft); font-size: .9375rem; margin: .05rem 0 .45rem; }
+    .role p { margin: 0; }
+
+    /* Publications */
+    .pubs { list-style: none; margin: 0; padding: 0; }
+    .pubs li { margin-bottom: 1.15rem; }
+    .pubs li:last-child { margin-bottom: 0; }
+    .pubs .title { font-weight: 600; }
+    .pubs .venue { font-style: italic; }
+    .pubs .authors { color: var(--ink-soft); font-size: .9688rem; display: block; }
+    .me { color: var(--ink); font-weight: 600; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: 1fr; gap: .85rem; margin: 0; }
+    .skills dt { font-family: var(--sans); font-weight: 600; font-size: .9688rem; }
+    .skills dd { margin: .1rem 0 0; }
+
+    /* Contact */
+    .contact-mail { font-family: var(--sans); font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 600; letter-spacing: -0.01em; display: inline-block; margin-bottom: 1rem; }
+    .contact-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-family: var(--sans); font-weight: 600; }
+
+    footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); }
+
+    @media (max-width: 760px) {
+      :root { --label-col: 1fr; }
+      .topnav { display: none; }
+      .hero { padding: 3rem 0 2.5rem; }
+      .track, .section { grid-template-columns: 1fr; }
+      .track-label { padding-bottom: .9rem; }
+      .section > h2 { position: static; margin-bottom: 1.1rem; }
+      .section { padding: 2.5rem 0; }
+      .seq { grid-auto-columns: calc((100vw - 3rem) / 22); }
+      .base { font-size: clamp(.85rem, 4vw, 1.1rem); line-height: 1.7rem; }
+      .ruler { font-size: .625rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="wordmark" href="#top">Sachit Satyal</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+
+      <section class="hero" id="top" aria-labelledby="name">
+        <h1 id="name">Sachit Satyal, Ph.D.</h1>
+        <p class="lede">I build machine learning models for single-cell, RNA and genomic data, test them on data they have never seen, and ship them as tools other scientists can use.</p>
+
+        <figure class="track" aria-label="The sequence of microRNA hsa-miR-21-5p with its seed region, bases 2 to 8, highlighted">
+          <figcaption class="track-label">
+            <strong>hsa-miR-21-5p</strong>
+            22 nt. The boxed seed decides most of what a microRNA binds.
+          </figcaption>
+          <div class="seq-scroll">
+            <div class="seq" id="seq" aria-hidden="true"></div>
+          </div>
+        </figure>
+
+        <div class="actions">
+          <a class="btn" href="files/Sachit_Satyal_Resume_Scientist.pdf">Resume: scientist roles</a>
+          <a class="btn secondary" href="files/Sachit_Satyal_Resume_Engineer.pdf">Resume: ML engineer roles</a>
+          <a href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-h">
+        <h2 id="about-h">About</h2>
+        <div class="body">
+          <p>I am a postdoctoral researcher at Baylor University. I earned my Ph.D. in Computer Science and Engineering at the University of Texas at Arlington in 2026, working on graph neural networks and transformers for functional genomics and drug response. That work produced 6 publications, 3 as first author.</p>
+          <p>Most of my projects start the same way: find the shortcut a model could use to look good, then build an evaluation that takes it away. Held-out donors, held-out cell lines, clustered sequences and pre-registered tests are how I know a result will hold up outside my own data.</p>
+          <p>I am looking for scientist and machine learning engineer roles in biotech, pharma and research institutes, and I am open to relocating anywhere in the US.</p>
+        </div>
+      </section>
+
+      <section class="section" id="projects" aria-labelledby="projects-h">
+        <h2 id="projects-h">Projects</h2>
+        <div class="body">
+
+          <article class="project">
+            <h3>ImmunoMap</h3>
+            <p class="what">Labels every cell in a human blood single-cell RNA-seq file with its immune cell type, a calibrated confidence, and an Unknown flag for cells it should not trust.</p>
+            <p class="result">Macro-F1 0.948 on donors it never saw, and 99.3% of cells labeled at 95% accuracy, against 81.9% for a standard baseline.</p>
+            <ul>
+              <li>Trained on 775K cells from 1,328 donors (CELLxGENE Census), with donor-level splits and tests that fail the build if a donor leaks across splits.</li>
+              <li>Benchmarked a 104M-parameter foundation model (Geneformer, LoRA fine-tuning) against scANVI. scANVI was more accurate and about 100 times faster to serve, so it shipped.</li>
+              <li>Confidence alone could not spot new cell types, so I added a latent-space novelty detector (AUROC 0.978).</li>
+            </ul>
+            <p class="stack">scvi-tools, PyTorch, Transformers, PEFT, Scanpy, MLflow, DVC, GitHub Actions, Gradio</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/immunomap">Live demo</a>
+              <a href="https://github.com/sachitsatyal/Immunomap">Code</a>
+              <a href="https://huggingface.co/sawcheet/immunomap-scanvi-v1">Model card</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>SpongeScope</h3>
+            <p class="what">Predicts which microRNAs a long non-coding RNA is likely to bind, ranked for lab follow-up, on a benchmark built so that memorized sequences cannot inflate the score.</p>
+            <p class="result">Without seed-matched negatives, counting seed matches alone scores AUROC 0.88. With that shortcut removed, the model still finds about 2.7 true interactions in its top 10 candidates, where chance finds about 1.</p>
+            <ul>
+              <li>Site-level attention model using RNA-FM embeddings (698K parameters): AUROC 0.841, calibration error 0.009, matching the strongest gradient-boosting baseline. I report the gain as within error bars, along with 3 negative results.</li>
+              <li>Built the data layer as a dbt warehouse of 23 SQL models and 58 tests that runs identically on DuckDB and Snowflake. Running both engines surfaced a NULL-handling bug that had mis-scored 1,874 pairs.</li>
+            </ul>
+            <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/spongescope">Live demo</a>
+              <a href="https://github.com/sachitsatyal/spongescope">Code</a>
+              <a href="https://huggingface.co/sawcheet/spongescope">Model card</a>
+              <a href="https://dagshub.com/sachitsatyal/spongescope">Data and experiments</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>biomed-rag</h3>
+            <p class="what">Answers Alzheimer's research questions from PubMed with a citation for every claim, looks for opposing evidence on purpose, and declines when the evidence is not there.</p>
+            <p class="result">The agent never gave up on an answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 unanswerable trap questions, and produced zero invalid citations.</p>
+            <ul>
+              <li>A LangGraph agent plans queries, grades the evidence it finds, and chooses between a local FAISS index of 1,982 abstracts and live PubMed search.</li>
+              <li>Benchmarked BM25, dense, hybrid and two rerankers. A biomedical reranker scored best but took 10 seconds a query, so dense retrieval (24 ms) ships by default.</li>
+              <li>Served with FastAPI and Docker, with latency monitoring, rate limiting and prompt-injection defenses.</li>
+            </ul>
+            <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/biomed-rag">Live demo</a>
+              <a href="https://github.com/sachitsatyal/biomed-rag">Code</a>
+              <a href="https://sawcheet-biomed-rag.hf.space/docs">API docs</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <h3>PARPi Resistance</h3>
+            <p class="what">Scores how far each cancer cell in a single-cell sample has adapted to the PARP inhibitor olaparib, and shows which pathways drive the score.</p>
+            <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to an unseen sequencing platform (AUROC 0.9999).</p>
+            <ul>
+              <li>Extends my published model to 31,762 cells from 3 ovarian cancer lines, choosing between ridge, gradient boosting and an attention network by a rule written before results.</li>
+              <li>A pre-registered tumor xenograft test missed its bar, so the release is scoped to cell lines and the model card says so.</li>
+              <li>Each tagged release retrains from raw data and publishes only if validation thresholds pass.</li>
+            </ul>
+            <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
+            <div class="links">
+              <a href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app">Live demo</a>
+              <a href="https://github.com/sachitsatyal/parpi-resistance">Code</a>
+              <a href="https://huggingface.co/sawcheet/parpi-resistance">Model card</a>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Experience</h2>
+        <div class="body">
+          <div class="role">
+            <div class="role-head"><h3>Postdoctoral Research Associate</h3><span class="when">Sep 2026 to present</span></div>
+            <p class="org">Baylor University, remote</p>
+            <p>Developing time-aware transformer and neural ODE models that forecast disease progression and find patient subtypes in a longitudinal Alzheimer's cohort of 3,670 patients.</p>
+          </div>
+          <div class="role">
+            <div class="role-head"><h3>AI Research Engineer</h3><span class="when">Jan 2025 to May 2026</span></div>
+            <p class="org">Bhasha, a multilingual language-learning app, remote</p>
+            <p>Shipped 4 LLM tutoring agents with responses under 2 seconds, cut inference cost 20% by moving serving to Groq, and built speech recognition and pronunciation feedback pipelines for an app with 70,000+ downloads.</p>
+          </div>
+          <div class="role">
+            <div class="role-head"><h3>Graduate Research and Teaching Assistant</h3><span class="when">Aug 2021 to May 2026</span></div>
+            <p class="org">University of Texas at Arlington</p>
+            <p>Built graph neural networks and transformers for lncRNA annotation, RNA interaction prediction and single-cell drug response, including an 8-agent retrieval system presented at AAIC 2026. Taught 5 computer science courses.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="publications" aria-labelledby="publications-h">
+        <h2 id="publications-h">Publications</h2>
+        <div class="body">
+          <ul class="pubs">
+            <li><span class="title">Attention-based hierarchical graph autoencoder for dose-specific single-cell resistance dynamics.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
+            <li><span class="title">LncMiRPath: a transformer-based deep learning framework for lncRNA–miRNA interaction prediction.</span> <span class="venue">Current Bioinformatics</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Gao J.</span></li>
+            <li><span class="title">FALCON: a graph-based deep learning framework for lncRNA functional annotation via cross-layer attention.</span> Under review, <span class="venue">IEEE Journal of Biomedical and Health Informatics</span>. <span class="authors"><span class="me">Satyal S.</span>, Long T., Gao J.</span></li>
+            <li><span class="title">GAM-RAG: a multi-agent AI system for functional annotation of Alzheimer's disease-associated lncRNAs.</span> Poster, <span class="venue">Alzheimer's Association International Conference</span>, 2026. <span class="authors"><span class="me">Satyal S.</span>, Kuo Y.-F., Raji M., Fang X., Gao J.</span></li>
+            <li><span class="title">DAG-VAERL: a causal inference method for building causal gene regulatory networks.</span> <span class="venue">BioData Mining</span>, 2026. <span class="authors">Long T., <span class="me">Satyal S.</span>, Kuo Y.-F., Gao J.</span></li>
+            <li><span class="title">Transcriptome Graph Transformer: an unsupervised graph transformer for transcriptome data analysis.</span> <span class="venue">BMC Bioinformatics</span>, 2026. <span class="authors">Long T., <span class="me">Satyal S.</span>, Gao J.</span></li>
+          </ul>
+          <p style="margin-top:1.25rem"><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">All publications on Google Scholar</a></p>
+        </div>
+      </section>
+
+      <section class="section" id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <div class="body">
+          <dl class="skills">
+            <div><dt>Modeling</dt><dd>PyTorch, PyTorch Lightning, scikit-learn, transformers, graph neural networks, neural ODEs, variational inference, LoRA fine-tuning</dd></div>
+            <div><dt>Single-cell and genomics</dt><dd>Scanpy, AnnData, scvi-tools, Geneformer, RNA-FM, CELLxGENE Census, pathway scoring, GENCODE, GTEx, ViennaRNA, MMseqs2</dd></div>
+            <div><dt>LLMs and retrieval</dt><dd>LangGraph, retrieval-augmented generation, FAISS, embeddings, rerankers, LLM evaluation</dd></div>
+            <div><dt>Data and engineering</dt><dd>Python, SQL, dbt, DuckDB, Snowflake, FastAPI, Docker, GitHub Actions, MLflow, DVC, Hydra, AWS (EC2, S3)</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h">Contact</h2>
+        <div class="body">
+          <a class="contact-mail" href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
+          <p>Dallas–Fort Worth, Texas. Open to relocation.</p>
+          <ul class="contact-list">
+            <li><a href="https://linkedin.com/in/sachit-satyal">LinkedIn</a></li>
+            <li><a href="https://github.com/sachitsatyal">GitHub</a></li>
+            <li><a href="https://huggingface.co/sawcheet">Hugging Face</a></li>
+            <li><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">Google Scholar</a></li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">Sachit Satyal, 2026</div>
+  </footer>
+
+  <script>
+    // Build the miR-21-5p sequence track: ruler, ticks, bases, seed box (bases 2 to 8).
+    (function () {
+      document.documentElement.classList.add("js");
+      var seq = "UAGCUUAUCAGACUGAUGUUGA";
+      var el = document.getElementById("seq");
+      if (!el) return;
+      var html = "";
+      for (var i = 0; i < seq.length; i++) {
+        var pos = i + 1;
+        var col = "grid-column:" + pos + ";";
+        var label = (pos === 1 || pos % 5 === 0) ? pos : "";
+        html += '<span class="ruler" style="' + col + '">' + label + "</span>";
+        html += '<span class="tick" style="' + col + (label ? "" : "opacity:.45;") + '"></span>';
+        html += '<span class="base b-' + seq[i] + '" style="' + col + "--i:" + i + '">' + seq[i] + "</span>";
+      }
+      html += '<span class="seed"></span><span class="seed-note">seed</span>';
+      el.innerHTML = html;
+    })();
+  </script>
+</body>
+</html>
