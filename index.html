@@ -56,15 +56,27 @@
     .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
 
     /* Top bar */
-    .topbar { border-bottom: 1px solid var(--rule); }
+    .topbar { border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; background: rgba(245, 248, 250, .94); backdrop-filter: saturate(1.4) blur(8px); }
     .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 3.5rem; }
     .wordmark { font-family: var(--sans); font-weight: 700; font-size: 1rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
     .topnav { display: flex; gap: 1.4rem; font-family: var(--sans); font-size: .9375rem; }
     .topnav a { color: var(--ink-soft); text-decoration: none; }
     .topnav a:hover { color: var(--ink); }
+    .bar-actions { display: flex; gap: .5rem; align-items: center; }
+    .menu { position: relative; }
+    .menu summary { list-style: none; cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: .9375rem; padding: .45rem .85rem; border-radius: 6px; }
+    .menu summary::-webkit-details-marker { display: none; }
+    .resume-menu summary { background: var(--ink); color: var(--paper); }
+    .resume-menu summary:hover { background: #24384A; }
+    .nav-menu { display: none; }
+    .nav-menu summary { box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+    .menu-panel { position: absolute; right: 0; top: calc(100% + .4rem); min-width: 15rem; background: #fff; border-radius: 8px; box-shadow: 0 0 0 1px var(--rule), 0 10px 30px rgba(20, 32, 43, .12); padding: .4rem; display: grid; }
+    .menu-panel a { font-family: var(--sans); font-size: .9375rem; color: var(--ink); text-decoration: none; padding: .6rem .75rem; border-radius: 5px; }
+    .menu-panel a:hover { background: var(--accent-wash); color: var(--accent); }
+    .status-line { font-family: var(--sans); font-weight: 600; font-size: 1.0625rem; color: var(--accent); margin: 0 0 1rem; }
 
     /* Hero */
-    .hero { padding: 4.5rem 0 3.5rem; }
+    .hero { padding: 4rem 0 3rem; }
     .hero h1 {
       font-family: var(--sans);
       font-weight: 700;
@@ -77,13 +89,13 @@
       font-size: clamp(1.15rem, 2vw, 1.35rem);
       line-height: 1.5;
       max-width: 38rem;
-      margin: 0 0 2.6rem;
+      margin: 0 0 1.75rem;
       color: var(--ink);
     }
 
     /* Sequence track */
     .track {
-      margin: 0 0 2.2rem;
+      margin: 2.5rem 0 0;
       display: grid;
       grid-template-columns: var(--label-col) 1fr;
       align-items: end;
@@ -134,18 +146,32 @@
     .profile-links { list-style: none; padding: 0; margin: 1.1rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; font-family: var(--sans); font-size: .9375rem; font-weight: 600; }
 
     /* Sections laid out like browser tracks: label column + content */
-    .section { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 0 1.5rem; padding: 3.25rem 0; border-top: 1px solid var(--rule); }
+    .section { display: grid; grid-template-columns: var(--label-col) 1fr; gap: 0 1.5rem; padding: 3.5rem 0; border-top: 3px solid var(--ink); scroll-margin-top: 3.5rem; }
     .section > h2 {
       font-family: var(--sans);
-      font-size: 1.0625rem;
-      font-weight: 600;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
       margin: .2rem 0 0;
       position: sticky;
-      top: 1.25rem;
+      top: 5rem;
       align-self: start;
       color: var(--ink);
     }
     .section .body { max-width: 44rem; }
+    #projects .body { max-width: none; }
+    #projects .section-intro, #projects .filter-label, #projects .areas { max-width: 44rem; }
+    .project-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+    .project-grid .shot { margin: .25rem 0 0; }
+    .project-text .links { margin-top: .9rem; }
+    .sub-h { font-family: var(--sans); font-size: 1.125rem; font-weight: 700; margin: 2.25rem 0 1.1rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+    .contact-actions { margin: 1.25rem 0 1.5rem; }
+    .more > summary { display: none; }
+    @media (max-width: 760px) {
+      .more > summary { display: list-item; cursor: pointer; font-family: var(--sans); font-weight: 600; font-size: .9375rem; color: var(--accent); margin: 0 0 .8rem; }
+      .more[open] > summary { margin-bottom: .6rem; }
+    }
     .section p { margin: 0 0 1rem; }
     .section p:last-child { margin-bottom: 0; }
 
@@ -173,7 +199,8 @@
     .portrait { width: 15rem; height: 15rem; border-radius: 50%; object-fit: cover; display: block; background: #000; }
 
     /* Area filters */
-    .areas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.4rem; }
+    .filter-label { font-family: var(--sans); font-size: .9375rem; font-weight: 600; margin: 0 0 .6rem !important; }
+    .areas { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 2.5rem; }
     .areas button {
       font: 500 .9375rem/1 var(--sans);
       color: var(--ink);
@@ -244,11 +271,19 @@
 
     footer { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; font-family: var(--sans); font-size: .875rem; color: var(--ink-soft); }
 
+    @media (max-width: 1000px) {
+      .project-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .project-grid .shot { order: -1; margin: .25rem 0 .25rem; }
+    }
+
     @media (max-width: 760px) {
       :root { --label-col: 1fr; }
       .topnav { display: none; }
       .hero { padding: 3rem 0 2.5rem; }
       .track, .section { grid-template-columns: 1fr; }
+      .nav-menu { display: block; }
+      .resume-menu .menu-panel { right: -4.6rem; }
+      .section > h2 { font-size: 1.375rem; }
       .hero-top { grid-template-columns: 1fr; gap: 1.5rem; }
       .portrait { width: 7.5rem; height: 7.5rem; grid-row: 1; }
       .track-label { padding-bottom: .9rem; }
@@ -270,9 +305,30 @@
         <a href="#projects">Projects</a>
         <a href="#research">Research</a>
         <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
+      <div class="bar-actions">
+        <details class="menu resume-menu">
+          <summary>Resume</summary>
+          <div class="menu-panel">
+            <a href="files/Sachit_Satyal_Resume_Scientist.pdf">For scientist roles (PDF)</a>
+            <a href="files/Sachit_Satyal_Resume_Engineer.pdf">For ML engineer roles (PDF)</a>
+          </div>
+        </details>
+        <details class="menu nav-menu">
+          <summary>Menu</summary>
+          <div class="menu-panel">
+            <a href="#projects">Projects</a>
+            <a href="#research">Research</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </details>
+      </div>
     </div>
   </header>
 
@@ -283,14 +339,19 @@
         <div class="hero-top">
           <div>
         <h1 id="name">Sachit Satyal, Ph.D.</h1>
+        <p class="status-line">Postdoctoral researcher at Baylor University. Open to scientist and ML engineer roles, anywhere in the US.</p>
         <p class="lede">Machine learning scientist and engineer. I build models for single-cell, RNA and clinical data, and the systems that put them to work: LLM agents, retrieval pipelines, SQL warehouses and deployed apps.</p>
-        <div class="areas" role="group" aria-label="Show work by area">
-          <button type="button" data-filter="all" aria-pressed="true">All work</button>
-          <button type="button" data-filter="single-cell" aria-pressed="false">Single-cell and drug response</button>
-          <button type="button" data-filter="rna" aria-pressed="false">RNA and genomics</button>
-          <button type="button" data-filter="llm" aria-pressed="false">LLM agents and retrieval</button>
-          <button type="button" data-filter="clinical" aria-pressed="false">Clinical AI</button>
-        </div>
+          <div class="actions">
+            <a class="btn" href="files/Sachit_Satyal_Resume_Scientist.pdf">Resume: scientist roles</a>
+            <a class="btn secondary" href="files/Sachit_Satyal_Resume_Engineer.pdf">Resume: ML engineer roles</a>
+            <a href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
+          </div>
+          <ul class="profile-links" aria-label="Profiles">
+            <li><a href="https://github.com/sachitsatyal">GitHub</a></li>
+            <li><a href="https://linkedin.com/in/sachit-satyal">LinkedIn</a></li>
+            <li><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">Google Scholar</a></li>
+            <li><a href="https://huggingface.co/sawcheet">Hugging Face</a></li>
+          </ul>
           </div>
           <img class="portrait" src="files/sachit-satyal.jpg" width="640" height="640" alt="Portrait of Sachit Satyal">
         </div>
@@ -305,26 +366,14 @@
           </div>
         </figure>
 
-        <div class="actions">
-          <a class="btn" href="files/Sachit_Satyal_Resume_Scientist.pdf">Resume: scientist roles</a>
-          <a class="btn secondary" href="files/Sachit_Satyal_Resume_Engineer.pdf">Resume: ML engineer roles</a>
-          <a href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
-        </div>
-        <ul class="profile-links" aria-label="Profiles">
-          <li><a href="https://github.com/sachitsatyal">GitHub</a></li>
-          <li><a href="https://linkedin.com/in/sachit-satyal">LinkedIn</a></li>
-          <li><a href="https://scholar.google.com/citations?user=rGpM20wAAAAJ">Google Scholar</a></li>
-          <li><a href="https://huggingface.co/sawcheet">Hugging Face</a></li>
-        </ul>
+
       </section>
 
       <section class="section" id="about" aria-labelledby="about-h">
         <h2 id="about-h">About</h2>
         <div class="body">
-          <p>I am a postdoctoral researcher at Baylor University with a Ph.D. in Computer Science and Engineering from the University of Texas at Arlington (2026). My work spans four areas: single-cell analysis and drug response, RNA and genomics, LLM agents and retrieval, and clinical forecasting. It has produced 6 publications, 3 as first author, and four public tools with live demos.</p>
-          <p>I work across the whole stack. On the science side that means graph neural networks, transformers, foundation-model fine-tuning and calibrated uncertainty. On the engineering side it means SQL and dbt warehouses on Snowflake, FastAPI services, Docker, CI/CD and release gates, plus LLM agents I shipped to a language-learning app with 70,000+ downloads.</p>
+          <p>I am a postdoctoral researcher at Baylor University with a Ph.D. in Computer Science and Engineering from the University of Texas at Arlington. My work spans single-cell analysis and drug response, RNA and genomics, LLM agents and retrieval, and clinical forecasting: 6 publications, 3 as first author, and four public tools with live demos.</p>
           <p>Most of my projects start the same way: find the shortcut a model could use to look good, then build an evaluation that takes it away. Held-out donors, held-out cell lines, clustered sequences and pre-registered tests are how I know a result will hold up outside my own data.</p>
-          <p>I am looking for scientist and machine learning engineer roles in biotech, pharma, healthcare AI and research institutes, and I am open to relocating anywhere in the US.</p>
         </div>
       </section>
 
@@ -332,77 +381,114 @@
         <h2 id="projects-h">Projects</h2>
         <div class="body">
           <p class="section-intro">Tools I built end to end. Each one has documented code and a live demo you can try.</p>
+          <p class="filter-label" id="filter-label">Show projects and research in one area:</p>
+          <div class="areas" role="group" aria-labelledby="filter-label">
+          <button type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button type="button" data-filter="single-cell" aria-pressed="false">Single-cell and drug response</button>
+          <button type="button" data-filter="rna" aria-pressed="false">RNA and genomics</button>
+          <button type="button" data-filter="llm" aria-pressed="false">LLM agents and retrieval</button>
+          <button type="button" data-filter="clinical" aria-pressed="false">Clinical AI</button>
+        </div>
+
 
           <article class="project" data-area="single-cell">
             <h3>ImmunoMap</h3>
             <p class="area-tag">Single-cell and drug response</p>
+            <div class="project-grid">
+              <div class="project-text">
             <p class="what">Labels every immune cell in a blood single-cell sample, says how sure it is, and flags the cells it should not trust.</p>
-            <a class="shot" href="https://huggingface.co/spaces/sawcheet/immunomap"><img src="files/shots/immunomap.webp" width="1200" height="558" loading="lazy" alt="ImmunoMap demo: 2,000 example cells annotated in 44 seconds, with a bar chart of cells per type and a table of labels and confidence scores"></a>
             <p class="result">On donors it never saw, it labels 99.3% of cells at 95% accuracy. A standard classifier manages 81.9%.</p>
+                <details class="more" open>
+                  <summary>How I built it</summary>
             <ul>
               <li>Chose scANVI over a 104M-parameter foundation model on evidence: more accurate (macro-F1 0.948 vs 0.933) and about 100 times cheaper to serve.</li>
               <li>Added a novelty detector after finding that confidence scores miss cell types the model never saw (AUROC 0.978 vs 0.54).</li>
             </ul>
             <p class="stack">scvi-tools, PyTorch, Transformers, PEFT, Scanpy, MLflow, DVC, GitHub Actions, Gradio</p>
+                </details>
             <div class="links">
               <a href="https://huggingface.co/spaces/sawcheet/immunomap">Live demo</a>
               <a href="https://github.com/sachitsatyal/Immunomap">Code</a>
               <a href="https://huggingface.co/sawcheet/immunomap-scanvi-v1">Model card</a>
+            </div>
+              </div>
+              <a class="shot" href="https://huggingface.co/spaces/sawcheet/immunomap"><img src="files/shots/immunomap.webp" width="1200" height="558" loading="lazy" alt="ImmunoMap demo: 2,000 example cells annotated in 44 seconds, with a bar chart of cells per type and a table of labels and confidence scores"></a>
             </div>
           </article>
 
           <article class="project" data-area="rna">
             <h3>SpongeScope</h3>
             <p class="area-tag">RNA and genomics</p>
+            <div class="project-grid">
+              <div class="project-text">
             <p class="what">Ranks which microRNAs a long non-coding RNA is likely to bind, on a benchmark built so scores cannot be inflated.</p>
-            <a class="shot" href="https://huggingface.co/spaces/sawcheet/spongescope"><img src="files/shots/spongescope.webp" width="1200" height="381" loading="lazy" alt="SpongeScope demo: looking up one lncRNA and microRNA pair shows its predicted probability, candidate seed sites and rank"></a>
             <p class="result">Showed that counting seed matches alone scores AUROC 0.88 on the usual setup. With that shortcut removed, SpongeScope finds about 2.7 true interactions in its top 10, where chance finds 1.</p>
+                <details class="more" open>
+                  <summary>How I built it</summary>
             <ul>
               <li>Built a dbt warehouse (23 SQL models, 58 tests) that runs on DuckDB and Snowflake; comparing the two engines caught a bug that had mis-scored 1,874 pairs.</li>
               <li>Matches the strongest gradient-boosting baseline with better calibration (ECE 0.009), reported alongside 3 ideas that did not work.</li>
             </ul>
             <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
+                </details>
             <div class="links">
               <a href="https://huggingface.co/spaces/sawcheet/spongescope">Live demo</a>
               <a href="https://github.com/sachitsatyal/spongescope">Code</a>
               <a href="https://huggingface.co/sawcheet/spongescope">Model card</a>
               <a href="https://dagshub.com/sachitsatyal/spongescope">Data and experiments</a>
             </div>
+              </div>
+              <a class="shot" href="https://huggingface.co/spaces/sawcheet/spongescope"><img src="files/shots/spongescope.webp" width="1200" height="381" loading="lazy" alt="SpongeScope demo: looking up one lncRNA and microRNA pair shows its predicted probability, candidate seed sites and rank"></a>
+            </div>
           </article>
 
           <article class="project" data-area="llm">
             <h3>biomed-rag</h3>
             <p class="area-tag">LLM agents and retrieval</p>
+            <div class="project-grid">
+              <div class="project-text">
             <p class="what">Answers Alzheimer’s research questions with a PubMed citation for every claim, and says “I don’t know” when the evidence is not there.</p>
-            <a class="shot" href="https://huggingface.co/spaces/sawcheet/biomed-rag"><img src="files/shots/biomedrag.webp" width="820" height="715" loading="lazy" alt="biomed-rag demo: an answer on whether anti-amyloid antibodies slow cognitive decline, presenting evidence on both sides with PubMed citations"></a>
             <p class="result">Answered every answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 trick questions, and made zero invalid citations.</p>
+                <details class="more" open>
+                  <summary>How I built it</summary>
             <ul>
               <li>A LangGraph agent plans its searches, grades the evidence, and chooses between a FAISS index of 1,982 abstracts and live PubMed.</li>
               <li>Runs as a FastAPI service in Docker with latency monitoring, rate limits and prompt-injection defenses.</li>
             </ul>
             <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
+                </details>
             <div class="links">
               <a href="https://huggingface.co/spaces/sawcheet/biomed-rag">Live demo</a>
               <a href="https://github.com/sachitsatyal/biomed-rag">Code</a>
               <a href="https://sawcheet-biomed-rag.hf.space/docs">API docs</a>
+            </div>
+              </div>
+              <a class="shot" href="https://huggingface.co/spaces/sawcheet/biomed-rag"><img src="files/shots/biomedrag.webp" width="820" height="715" loading="lazy" alt="biomed-rag demo: an answer on whether anti-amyloid antibodies slow cognitive decline, presenting evidence on both sides with PubMed citations"></a>
             </div>
           </article>
 
           <article class="project" data-area="single-cell">
             <h3>PARPi Resistance</h3>
             <p class="area-tag">Single-cell and drug response</p>
+            <div class="project-grid">
+              <div class="project-text">
             <p class="what">Scores how far each ovarian cancer cell has adapted to the drug olaparib, and shows which pathways drive the score.</p>
-            <a class="shot" href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app"><img src="files/shots/parpi.webp" width="1200" height="698" loading="lazy" alt="PARPi Resistance demo: adaptation scores for untreated, 10 µM and 320 µM samples, rising from 0.09 to 0.69, with a histogram of per-cell scores"></a>
             <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99).</p>
+                <details class="more" open>
+                  <summary>How I built it</summary>
             <ul>
               <li>When a pre-registered tumor test missed its bar, I scoped the release to cell lines instead of tuning until it passed.</li>
               <li>Each tagged release retrains from raw public data and publishes only if validation thresholds pass.</li>
             </ul>
             <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
+                </details>
             <div class="links">
               <a href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app">Live demo</a>
               <a href="https://github.com/sachitsatyal/parpi-resistance">Code</a>
               <a href="https://huggingface.co/sawcheet/parpi-resistance">Model card</a>
+            </div>
+              </div>
+              <a class="shot" href="https://huggingface.co/spaces/sawcheet/parpi-resistance-app"><img src="files/shots/parpi.webp" width="1200" height="698" loading="lazy" alt="PARPi Resistance demo: adaptation scores for untreated, 10 µM and 320 µM samples, rising from 0.09 to 0.69, with a histogram of per-cell scores"></a>
             </div>
           </article>
 
@@ -487,8 +573,20 @@
         </div>
       </section>
 
+      <section class="section" id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">Skills</h2>
+        <div class="body">
+          <dl class="skills">
+            <div><dt>Modeling</dt><dd>PyTorch, PyTorch Lightning, scikit-learn, transformers, graph neural networks, neural ODEs, variational inference, LoRA fine-tuning</dd></div>
+            <div><dt>Single-cell and genomics</dt><dd>Scanpy, AnnData, scvi-tools, Geneformer, RNA-FM, CELLxGENE Census, pathway scoring, GENCODE, GTEx, ViennaRNA, MMseqs2</dd></div>
+            <div><dt>LLMs and retrieval</dt><dd>LangGraph, retrieval-augmented generation, FAISS, embeddings, rerankers, LLM evaluation</dd></div>
+            <div><dt>Data and engineering</dt><dd>Python, SQL, dbt, DuckDB, Snowflake, FastAPI, Docker, GitHub Actions, MLflow, DVC, Hydra, AWS (EC2, S3)</dd></div>
+          </dl>
+        </div>
+      </section>
+
       <section class="section" id="education" aria-labelledby="education-h">
-        <h2 id="education-h">Education</h2>
+        <h2 id="education-h">Education and leadership</h2>
         <div class="body">
           <div class="role">
             <div class="role-head"><h3>Ph.D., Computer Science and Engineering</h3><span class="when">2021 to 2026</span></div>
@@ -507,12 +605,7 @@
               <li><a href="https://www.deeplearning.ai/accomplishments/e1b3b088-44e1-464f-b436-403ab0db9a93">ChatGPT Prompt Engineering for Developers</a>, DeepLearning.AI and OpenAI, 2026</li>
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section class="section" id="leadership" aria-labelledby="leadership-h">
-        <h2 id="leadership-h">Leadership</h2>
-        <div class="body">
+          <h3 class="sub-h">Leadership</h3>
           <div class="role">
             <div class="role-head"><h3>Vice President, Nepali Student Association</h3><span class="when">2023</span></div>
             <p class="org">University of Texas at Arlington</p>
@@ -525,23 +618,17 @@
         </div>
       </section>
 
-      <section class="section" id="skills" aria-labelledby="skills-h">
-        <h2 id="skills-h">Skills</h2>
-        <div class="body">
-          <dl class="skills">
-            <div><dt>Modeling</dt><dd>PyTorch, PyTorch Lightning, scikit-learn, transformers, graph neural networks, neural ODEs, variational inference, LoRA fine-tuning</dd></div>
-            <div><dt>Single-cell and genomics</dt><dd>Scanpy, AnnData, scvi-tools, Geneformer, RNA-FM, CELLxGENE Census, pathway scoring, GENCODE, GTEx, ViennaRNA, MMseqs2</dd></div>
-            <div><dt>LLMs and retrieval</dt><dd>LangGraph, retrieval-augmented generation, FAISS, embeddings, rerankers, LLM evaluation</dd></div>
-            <div><dt>Data and engineering</dt><dd>Python, SQL, dbt, DuckDB, Snowflake, FastAPI, Docker, GitHub Actions, MLflow, DVC, Hydra, AWS (EC2, S3)</dd></div>
-          </dl>
-        </div>
-      </section>
+
 
       <section class="section" id="contact" aria-labelledby="contact-h">
         <h2 id="contact-h">Contact</h2>
         <div class="body">
           <a class="contact-mail" href="mailto:satyalsachit5@gmail.com">satyalsachit5@gmail.com</a>
           <p>Dallas–Fort Worth, Texas. Open to relocation.</p>
+          <div class="actions contact-actions">
+            <a class="btn" href="files/Sachit_Satyal_Resume_Scientist.pdf">Resume: scientist roles</a>
+            <a class="btn secondary" href="files/Sachit_Satyal_Resume_Engineer.pdf">Resume: ML engineer roles</a>
+          </div>
           <ul class="contact-list">
             <li><a href="https://linkedin.com/in/sachit-satyal">LinkedIn</a></li>
             <li><a href="https://github.com/sachitsatyal">GitHub</a></li>
@@ -555,7 +642,7 @@
   </main>
 
   <footer>
-    <div class="wrap">Sachit Satyal, 2026</div>
+    <div class="wrap">Sachit Satyal. Last updated December 2026.</div>
   </footer>
 
   <script>
@@ -578,6 +665,31 @@
       el.innerHTML = html;
     })();
 
+    // On phones, project details start folded; on wider screens they stay open.
+    (function () {
+      var phone = window.matchMedia("(max-width: 760px)");
+      function sync() { document.querySelectorAll("details.more").forEach(function (d) { d.open = !phone.matches; }); }
+      sync();
+      if (phone.addEventListener) phone.addEventListener("change", sync);
+    })();
+
+    // Header menus: one open at a time; close after a choice or an outside click.
+    (function () {
+      var menus = document.querySelectorAll("details.menu");
+      menus.forEach(function (m) {
+        m.addEventListener("toggle", function () {
+          if (m.open) menus.forEach(function (o) { if (o !== m) o.open = false; });
+        });
+        m.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { m.open = false; }); });
+      });
+      document.addEventListener("click", function (e) {
+        menus.forEach(function (m) { if (!m.contains(e.target)) m.open = false; });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") menus.forEach(function (m) { m.open = false; });
+      });
+    })();
+
     // Area filters: show only projects and research in the chosen area.
     (function () {
       var buttons = document.querySelectorAll(".areas button");
@@ -596,7 +708,6 @@
       buttons.forEach(function (b) {
         b.addEventListener("click", function () {
           apply(b.dataset.filter);
-          if (b.dataset.filter !== "all") document.getElementById("projects").scrollIntoView({ block: "start" });
         });
       });
     })();
