@@ -214,6 +214,9 @@
     .role .org { font-family: var(--sans); color: var(--ink-soft); font-size: .9375rem; margin: .05rem 0 .45rem; }
     .role p { margin: 0; }
 
+    .role .org:last-child { margin-bottom: 0; }
+    .langs { font-family: var(--sans); color: var(--ink-soft); font-size: .9375rem; margin-top: 1.4rem !important; }
+
     /* Publications */
     .pubs { list-style: none; margin: 0; padding: 0; }
     .pubs li { margin-bottom: 1.15rem; }
@@ -260,6 +263,7 @@
         <a href="#projects">Projects</a>
         <a href="#research">Research</a>
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -319,12 +323,11 @@
           <article class="project" data-area="single-cell">
             <h3>ImmunoMap</h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p class="what">Labeling the cells in a single-cell experiment is slow, expert work, and a classifier’s confidence score cannot tell when it is looking at a cell type it was never trained on. ImmunoMap labels every cell in a human blood sample with its immune cell type, says how sure it is, and flags the cells it should not trust.</p>
-            <p class="result">On donors it never saw, it labels 99.3% of cells at 95% accuracy. A standard classifier has to set aside 18% of cells to reach the same accuracy.</p>
+            <p class="what">Labels every immune cell in a blood single-cell sample, says how sure it is, and flags the cells it should not trust.</p>
+            <p class="result">On donors it never saw, it labels 99.3% of cells at 95% accuracy. A standard classifier manages 81.9%.</p>
             <ul>
-              <li>Trained on 775K cells from 1,328 donors and tested on 2 studies it never saw, with automated tests that fail the build if any donor leaks between training and test data.</li>
-              <li>Put a 104M-parameter foundation model (Geneformer, fine-tuned with LoRA) head to head with scANVI and shipped the winner on evidence: scANVI was more accurate (macro-F1 0.948 vs 0.933) and about 100 times cheaper to serve.</li>
-              <li>Found that confidence scores could not recognize cell types the model had never seen (AUROC 0.54), then built a latent-space novelty detector that does (AUROC 0.978).</li>
+              <li>Chose scANVI over a 104M-parameter foundation model on evidence: more accurate (macro-F1 0.948 vs 0.933) and about 100 times cheaper to serve.</li>
+              <li>Added a novelty detector after finding that confidence scores miss cell types the model never saw (AUROC 0.978 vs 0.54).</li>
             </ul>
             <p class="stack">scvi-tools, PyTorch, Transformers, PEFT, Scanpy, MLflow, DVC, GitHub Actions, Gradio</p>
             <div class="links">
@@ -337,12 +340,11 @@
           <article class="project" data-area="rna">
             <h3>SpongeScope</h3>
             <p class="area-tag">RNA and genomics</p>
-            <p class="what">Labs studying RNA regulation need to know which microRNAs a long non-coding RNA binds, and which candidates to test first. SpongeScope ranks them. It was also built to answer an uncomfortable question: how much of the accuracy reported in this field is real?</p>
-            <p class="result">A trivial rule, counting seed matches, scores AUROC 0.88 on the usual benchmark setup, which inflates published results. On a benchmark that removes that shortcut, SpongeScope still finds about 2.7 true interactions in its top 10 candidates, where chance finds 1.</p>
+            <p class="what">Ranks which microRNAs a long non-coding RNA is likely to bind, on a benchmark built so scores cannot be inflated.</p>
+            <p class="result">Showed that counting seed matches alone scores AUROC 0.88 on the usual setup. With that shortcut removed, SpongeScope finds about 2.7 true interactions in its top 10, where chance finds 1.</p>
             <ul>
-              <li>Designed the leakage-resistant benchmark: sequence-clustered splits (MMseqs2), held-out microRNA families, and hard negatives that share seed matches but have no binding evidence.</li>
-              <li>The site-level attention model (698K parameters, RNA-FM embeddings) matches the strongest gradient-boosting baseline with better calibration (ECE 0.009). I report that the gain is within error bars, along with 3 ideas that did not work.</li>
-              <li>Built the data layer as a dbt warehouse (23 SQL models, 58 tests) that runs on both DuckDB and Snowflake. Comparing the two engines exposed a NULL-handling bug that had mis-scored 1,874 pairs.</li>
+              <li>Built a dbt warehouse (23 SQL models, 58 tests) that runs on DuckDB and Snowflake; comparing the two engines caught a bug that had mis-scored 1,874 pairs.</li>
+              <li>Matches the strongest gradient-boosting baseline with better calibration (ECE 0.009), reported alongside 3 ideas that did not work.</li>
             </ul>
             <p class="stack">PyTorch Lightning, RNA-FM, MMseqs2, SQL, dbt, DuckDB, Snowflake, Hydra, MLflow, DVC, Streamlit</p>
             <div class="links">
@@ -356,12 +358,11 @@
           <article class="project" data-area="llm">
             <h3>biomed-rag</h3>
             <p class="area-tag">LLM agents and retrieval</p>
-            <p class="what">LLM research assistants sound confident even when the evidence is thin. biomed-rag answers Alzheimer’s research questions with a PubMed citation for every claim, deliberately searches for evidence that disagrees, and is allowed to say “I don’t know.”</p>
-            <p class="result">The agent answered every answerable question in its benchmark (plain retrieval gave up on 12.5%), declined all 6 trick questions it had no evidence for, and produced zero invalid citations.</p>
+            <p class="what">Answers Alzheimer’s research questions with a PubMed citation for every claim, and says “I don’t know” when the evidence is not there.</p>
+            <p class="result">Answered every answerable benchmark question (plain retrieval gave up on 12.5%), declined all 6 trick questions, and made zero invalid citations.</p>
             <ul>
-              <li>A LangGraph agent plans its searches, grades what it finds, and decides whether to search further in a local index of 1,982 abstracts or in live PubMed.</li>
-              <li>Benchmarked 5 retrieval setups. A biomedical reranker scored highest but took 10 seconds per query, so the fast dense retriever (24 ms) ships by default: an explicit speed and accuracy trade-off.</li>
-              <li>Runs as a FastAPI service in Docker, with latency monitoring, per-visitor rate limits, prompt-injection defenses, and every citation verified in code.</li>
+              <li>A LangGraph agent plans its searches, grades the evidence, and chooses between a FAISS index of 1,982 abstracts and live PubMed.</li>
+              <li>Runs as a FastAPI service in Docker with latency monitoring, rate limits and prompt-injection defenses.</li>
             </ul>
             <p class="stack">LangGraph, FAISS, sentence-transformers, OpenAI SDK, Gemini, FastAPI, Docker, GitHub Actions</p>
             <div class="links">
@@ -374,12 +375,11 @@
           <article class="project" data-area="single-cell">
             <h3>PARPi Resistance</h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p class="what">Ovarian cancer cells adapt to the PARP inhibitor olaparib step by step, and averaging over a whole sample hides which cells have moved furthest. PARPi Resistance scores how far each individual cell has adapted, and shows which pathways drive the score.</p>
-            <p class="result">It ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99) and transfers to a sequencing platform it never saw (AUROC 0.9999).</p>
+            <p class="what">Scores how far each ovarian cancer cell has adapted to the drug olaparib, and shows which pathways drive the score.</p>
+            <p class="result">Ranks doses correctly on whole cell lines it never trained on (Spearman 0.70 to 0.99).</p>
             <ul>
-              <li>Turns my published model into a usable tool, trained on 31,762 cells from 3 ovarian cancer lines. It chose between ridge regression, gradient boosting and an attention network by a rule written before any results.</li>
-              <li>When a pre-registered test on patient-derived tumors missed its bar, I scoped the release to cell lines rather than tuning until it passed. The model card says so.</li>
-              <li>Every tagged release retrains from raw public data and publishes only if validation thresholds pass.</li>
+              <li>When a pre-registered tumor test missed its bar, I scoped the release to cell lines instead of tuning until it passed.</li>
+              <li>Each tagged release retrains from raw public data and publishes only if validation thresholds pass.</li>
             </ul>
             <p class="stack">PyTorch, scikit-learn, AnnData, Docker, GitHub Actions, Hugging Face Hub</p>
             <div class="links">
@@ -401,37 +401,37 @@
           <article class="mini" data-area="single-cell">
             <h3>Dose-specific single-cell resistance model <span class="status">BMC Bioinformatics, 2026</span></h3>
             <p class="area-tag">Single-cell and drug response</p>
-            <p>Most drug-perturbation models treat dose as a set of separate categories. This one treats it as a continuous path: a graph attention autoencoder over pathways, genes and cells, with an LSTM that learns how the response changes from one dose to the next. PARPi Resistance, under Projects, turns this work into a tool.</p>
-            <p class="mini-result">Trained on lower doses only, it predicted the response at an unseen higher dose (cosine similarity 0.98), beat CPA at reconstructing held-out cells (Pearson r 0.68 vs 0.61), and revealed a sharp shift in cell state between two doses.</p>
+            <p>Models drug dose as a continuous path rather than separate categories, with a pathway, gene and cell graph attention autoencoder.</p>
+            <p class="mini-result">Predicted the response at an unseen higher dose (cosine similarity 0.98) and beat CPA at reconstructing held-out cells.</p>
             <div class="links"><a href="https://doi.org/10.1186/s12859-026-06564-3">Read the paper</a><a href="https://github.com/sachitsatyal/Dose-Trajectory">Research code</a></div>
           </article>
 
           <article class="mini" data-area="rna">
             <h3>LncMiRPath <span class="status">Current Bioinformatics, 2026</span></h3>
             <p class="area-tag">RNA and genomics</p>
-            <p>Whether a microRNA binds a long non-coding RNA depends on both its sequence and how the RNA folds. LncMiRPath reads both with a dual-encoder transformer, trained on 400K curated pairs. SpongeScope, under Projects, re-tests this approach on a stricter benchmark.</p>
-            <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark, the best of 3 published methods.</p>
+            <p>Predicts lncRNA and microRNA binding from both RNA sequence and folding, with a dual-encoder transformer trained on 400K pairs.</p>
+            <p class="mini-result">AUC 0.959 in cross-validation and 0.919 on an external benchmark.</p>
             <div class="links"><a href="https://doi.org/10.2174/0115748936395266251202055132">Read the paper</a></div>
           </article>
 
           <article class="mini" data-area="rna">
             <h3>FALCON <span class="status">Under review, IEEE JBHI</span></h3>
             <p class="area-tag">RNA and genomics</p>
-            <p>Most of the 20,310 human lncRNAs are poorly characterized, and lab validation is expensive. FALCON predicts their functions from a knowledge graph that fuses 6 data sources (1.33M edges), and attaches an uncertainty score to each prediction so labs can test the most promising candidates first.</p>
-            <p class="mini-result">ROC-AUC 0.957 on held-out links, 0.054 above the best single data source, and its predictions were enriched for known disease links in all 9 case studies.</p>
+            <p>Predicts functions for all 20,310 human lncRNAs from a 1.33M-edge knowledge graph, with uncertainty scores that tell labs which predictions to test first.</p>
+            <p class="mini-result">ROC-AUC 0.957 on held-out links.</p>
           </article>
 
           <article class="mini" data-area="llm">
             <h3>GAM-RAG <span class="status">AAIC 2026 poster</span></h3>
             <p class="area-tag">LLM agents and retrieval</p>
-            <p>An 8-agent system on Llama 3 70B, with orchestration I wrote from scratch, that answers questions about Alzheimer’s-related lncRNAs. It retrieves evidence through FALCON’s graph embeddings and flags answers it is unsure of, instead of guessing.</p>
+            <p>An 8-agent LLM system on Llama 3 70B that answers questions about Alzheimer’s-related lncRNAs and flags the answers it is unsure of.</p>
             <div class="links"><a href="https://github.com/sachitsatyal/lncrna-annotation-system">Early version code</a></div>
           </article>
 
           <article class="mini" data-area="clinical">
             <h3>Alzheimer’s disease progression <span class="status">In progress at Baylor</span></h3>
             <p class="area-tag">Clinical AI</p>
-            <p>Alzheimer’s patients decline at different rates and in different ways, and clinic visits are irregular. I am building time-aware transformer and neural ODE models that forecast daily function, behavior and cognition, and find patient subtypes, in a cohort of 3,670 patients and 14,655 visits.</p>
+            <p>Forecasting how patients decline and finding patient subtypes in a 3,670-patient longitudinal cohort, with time-aware transformers and neural ODEs.</p>
           </article>
 
           <details class="all-pubs">
@@ -467,6 +467,37 @@
             <p class="org">University of Texas at Arlington</p>
             <p>Built graph neural networks and transformers for lncRNA annotation, RNA interaction prediction and single-cell drug response, including an 8-agent retrieval system presented at AAIC 2026. Taught 5 computer science courses.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="section" id="education" aria-labelledby="education-h">
+        <h2 id="education-h">Education</h2>
+        <div class="body">
+          <div class="role">
+            <div class="role-head"><h3>Ph.D., Computer Science and Engineering</h3><span class="when">2021 to 2026</span></div>
+            <p class="org">University of Texas at Arlington</p>
+            <p>Fully funded doctoral scholarship. Research on graph neural networks and transformers for functional genomics and drug response.</p>
+          </div>
+          <div class="role">
+            <div class="role-head"><h3>B.E., Computer Science and Engineering</h3><span class="when">2016 to 2020</span></div>
+            <p class="org">Kathmandu Engineering College, Nepal</p>
+            <p>Graduated top of my class with 80%. Full scholarship awarded through the national entrance exam of the Institute of Engineering.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="leadership" aria-labelledby="leadership-h">
+        <h2 id="leadership-h">Leadership</h2>
+        <div class="body">
+          <div class="role">
+            <div class="role-head"><h3>Vice President, Nepali Student Association</h3><span class="when">2023</span></div>
+            <p class="org">University of Texas at Arlington</p>
+          </div>
+          <div class="role">
+            <div class="role-head"><h3>Secretary, Robotics Club</h3><span class="when">2019</span></div>
+            <p class="org">Kathmandu Engineering College</p>
+          </div>
+          <p class="langs">Languages: English, Nepali, Hindi</p>
         </div>
       </section>
 
